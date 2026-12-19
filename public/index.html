@@ -269,6 +269,7 @@ td.ord-thumbcell.sel{box-shadow:inset 0 0 0 1px var(--pri)}
 .sf-chip.on.c-ok{background:var(--ok)}
 .sf-chip.on.c-warn{background:var(--warn)}
 .sf-chip.on.c-dan{background:var(--dan)}
+.proj-tag{display:inline-block;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap}
 .orders-layout .card{flex:1;min-height:0;margin-bottom:0}
 #ordBox{height:100%;max-height:none}
 .orders-layout .pager{margin-top:auto;flex:0 0 auto;padding-bottom:12px}
@@ -3085,6 +3086,16 @@ function peopleBar(o){
 }
 // 紧急度排名：超时(0) > 预警(1) > 正常(2) > 无期限(3)，勾选工期状态筛选时把紧急单排前面
 function dueRank(o){ const t=workOrderStatus(o); return t==="超时"?0:t==="预警"?1:t==="正常"?2:3; }
+// 项目组分色：同一项目组固定一种颜色（按首次出现的顺序分配，新项目组自动取下一个颜色）
+const PROJ_COLORS=[["#e8f1ff","#1d4ed8"],["#e9f9ee","#15803d"],["#fff4e5","#b45309"],["#fdeaea","#b91c1c"],["#f3e8ff","#7e22ce"],["#e0f2fe","#0369a1"],["#fce7f3","#be185d"],["#ecfccb","#4d7c0f"],["#cffafe","#0e7490"],["#fef9c3","#a16207"],["#ede9fe","#5b21b6"],["#ffe4e6","#9f1239"]];
+function projColorOf(name){
+  const t=String(name||"");
+  if(!t||t==="-") return ["#f1f5f9","#64748b"];
+  const seen=[];
+  try{ const all=allOrders(); for(const o of all){ const p=o&&o.projectGroup; if(p&&!seen.includes(p)) seen.push(p); } }catch(e){}
+  const i=seen.indexOf(t);
+  return PROJ_COLORS[(i>=0?i:0)%PROJ_COLORS.length];
+}
 const ORDER_SORT_DEFS = {
   createdAt: o=>new Date(o.createdAt).getTime(),
   completedAt: o=>{ const t=o.completedAt||o.submittedAt||o.createdAt; return t?new Date(t).getTime():0; },
@@ -3272,7 +3283,7 @@ function buildOrdCells(o, C){
     req: `<td><div class="fw6 t-main" style="font-size:13px;cursor:pointer" onclick="openOrderTab('${o.id}')">${esc(o.requester||o.createdBy||"-")}</div><div class="tsub fs12" style="margin-top:2px">${fmtD(o.createdAt)}</div></td>`,
     title: `<td class="title-cell" style="cursor:pointer" title="${esc(o.title)}" onclick="openOrderTab('${o.id}')"><div class="fw6 t-main">${esc(o.title)}</div>${o.remark?`<div class="tsub fs12">${esc(o.remark)}</div>`:""}</td>`,
     dtype: `<td><span class="tag">${esc(o.designType)} · ${o.sheetCount}张</span></td>`,
-    proj: `<td><div class="fw6" style="font-size:12.5px">${esc(o.projectGroup||"-")}</div>${C.has("pri")?`<div class="tsub fs12" style="margin-top:2px"><span class="pri-tag pri-${o.priority}">${o.priority}</span></div>`:""}</td>`,
+    proj: `<td><span class="proj-tag" style="background:${projColorOf(o.projectGroup)[0]};color:${projColorOf(o.projectGroup)[1]}">${esc(o.projectGroup||"-")}</span>${C.has("pri")?`<div class="tsub fs12" style="margin-top:2px"><span class="pri-tag pri-${o.priority}">${o.priority}</span></div>`:""}</td>`,
     dur: `<td>${o.status==="待接单"?'<span class="tsub">—</span>':timeBadge(o)}${o.status!=="待接单"&&dl!==null&&dl!==undefined&&isActive(o)?`<div class="tsub fs12" style="margin-top:3px">${dueDaysText(o)}</div>`:""}</td>`,
     deliver: `<td>${fmtD(designDoneAt(o))}</td>`,
     dstage: `<td class="ord-stage"><div style="margin-bottom:6px">${designBadge}</div><div style="font-size:12px">${esc(o.designer||o.assignee||"待派")}</div>${designTime?`<div class="tsub fs12" style="margin-top:1px">${designTime}</div>`:""}</td>`,
