@@ -6614,13 +6614,13 @@
       "ruleId": "mwzc9fice73l9",
       "score": 1,
       "excellent": true,
-      "featured": true,
+      "featured": false,
       "note": "日常产出·优秀图片",
       "manual": true,
       "locked": false,
       "adjustments": [],
       "createdAt": "2026-12-05T02:00:00.000Z",
-      "updatedAt": "2026-12-05T02:00:00.000Z"
+      "updatedAt": "2026-12-19T21:00:07.786Z"
     },
     {
       "id": "5r6dy2w",
@@ -7072,11 +7072,11 @@
       "excellent": false,
       "featured": false,
       "note": "套版修改",
-      "manual": true,
+      "manual": false,
       "locked": false,
       "adjustments": [],
       "createdAt": "2026-12-03T02:00:00.000Z",
-      "updatedAt": "2026-12-03T02:00:00.000Z"
+      "updatedAt": "2026-12-19T20:59:48.664Z"
     },
     {
       "id": "t1ahf73",

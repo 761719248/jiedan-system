@@ -6630,11 +6630,11 @@
       "estimateHours": 8,
       "estimatedStart": "2026-12-19T20:26:52.692Z",
       "deadline": "2026-12-20T20:26:52.692Z",
-      "assignee": "李文杰",
+      "assignee": "周梓端",
       "collaborators": [],
-      "designer": "李文杰",
+      "designer": "周梓端",
       "renderer": "",
-      "status": "待接单",
+      "status": "待设计",
       "version": 1,
       "suspendedAt": null,
       "suspendReason": "",
@@ -6667,6 +6667,13 @@
           "by": "系统管理员",
           "action": "创建工单",
           "detail": "提交需求，项目无负责人配置，暂挂平面主管 李文杰"
+        },
+        {
+          "id": "mxuvyddheehal",
+          "at": "2026-12-19T20:44:44.213Z",
+          "by": "系统管理员",
+          "action": "派给平面组员",
+          "detail": "分配给 周梓端，等待本人确认开始"
         }
       ],
       "actualHours": 0,
@@ -8211,7 +8218,7 @@
   ],
   "schemaVersion": 20,
   "autoNo": 17,
-  "rev": 261,
+  "rev": 264,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9205,7 +9212,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T20:26:52.692Z",
+  "updatedAt": "2026-12-19T21:04:38.287Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "测试员",

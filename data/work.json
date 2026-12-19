@@ -6620,7 +6620,7 @@
       "locked": false,
       "adjustments": [],
       "createdAt": "2026-12-05T02:00:00.000Z",
-      "updatedAt": "2026-12-05T02:00:00.000Z"
+      "updatedAt": "2026-12-19T21:00:26.750Z"
     },
     {
       "id": "5r6dy2w",
@@ -7072,11 +7072,11 @@
       "excellent": false,
       "featured": false,
       "note": "套版修改",
-      "manual": true,
+      "manual": false,
       "locked": false,
       "adjustments": [],
       "createdAt": "2026-12-03T02:00:00.000Z",
-      "updatedAt": "2026-12-03T02:00:00.000Z"
+      "updatedAt": "2026-12-19T20:59:48.664Z"
     },
     {
       "id": "t1ahf73",
