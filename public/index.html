@@ -1822,6 +1822,15 @@ function goOrdersJump(spec){
   saveOrderFilter();
   go("orders").then(()=>{ ORD_JUMP = spec || null; ORD_JUMP_SELF = ""; ORD_PRODUCING_ONLY = false; render(); });
 }
+// 工作台「工单状态」卡点状态：跳到工单中心并点亮对应的工期状态筛选按钮（与新筛选机制联动，不再出现旧的「工单状态·X」标签）
+function goOrdersByDue(t){
+  ORD_VF[ORD_VIEW] = ORDER_FILTER;
+  if(ORD_VIEW!=="doing"){ ORDER_FILTER = ORD_VF.doing || ordViewDefault(); ORD_VIEW = "doing"; }
+  ORD_VF.doing = ORDER_FILTER;
+  ORD_DUE = [t]; ORDER_FILTER.page = 1;
+  saveOrderFilter();
+  go("orders").then(()=>{ render(); });
+}
 /* 工作表隔离：情趣 / 计生；历史无字段数据默认归入「情趣」 */
 const WORK_TABLES = ["情趣", "计生"];
 const WORK_TABLE_KEY = "current_work_table";
@@ -2808,13 +2817,13 @@ function viewWorkbench(){
       <div class="stat od-card" title="点击状态查看对应工单">
         <div class="stat-label">${sysIcon("alarm","sys-ic-stat")} 工单状态</div>
         <div class="od-legend">
-          <span class="od-lg ok" onclick="goOrdersJump({workStatus:'正常',label:'工单状态·正常'})" title="点击查看正常工单">
+          <span class="od-lg ok" onclick="goOrdersByDue('正常')" title="点击查看正常工单">
             <span class="od-lg-name">正常</span><span class="od-lg-num">${odNormal.length}</span>
           </span>
-          <span class="od-lg warn" onclick="goOrdersJump({workStatus:'预警',label:'工单状态·预警'})" title="点击查看预警工单">
+          <span class="od-lg warn" onclick="goOrdersByDue('预警')" title="点击查看预警工单">
             <span class="od-lg-name">预警</span><span class="od-lg-num">${odWarn.length}</span>
           </span>
-          <span class="od-lg over" onclick="goOrdersJump({workStatus:'超时',label:'工单状态·超时'})" title="点击查看超时工单">
+          <span class="od-lg over" onclick="goOrdersByDue('超时')" title="点击查看超时工单">
             <span class="od-lg-name">超时</span><span class="od-lg-num">${odOver.length}</span>
           </span>
         </div>
@@ -3107,7 +3116,6 @@ function orderFilteredList(skipDue){
     if(ORD_JUMP.assignee) list = list.filter(o=>(o.assignee||"")===ORD_JUMP.assignee);
     if(ORD_JUMP.assignees && ORD_JUMP.assignees.length) list = list.filter(o=>ORD_JUMP.assignees.includes(o.assignee||""));
     if(ORD_JUMP.overdue) list = list.filter(o=>effectiveStatus(o)==="已逾期");
-    if(ORD_JUMP.workStatus) list = list.filter(o=>workOrderStatus(o)===ORD_JUMP.workStatus);
     if(ORD_JUMP.monthDone) list = list.filter(o=>o.status==="已完成" && orderMonthOf(o)===ORD_JUMP.monthDone);
     if(ORD_JUMP.needModel) list = list.filter(o=>o.needModeling===true||o.needModeling==="是");
     if(ORD_JUMP.noModel) list = list.filter(o=>!(o.needModeling===true||o.needModeling==="是"));
