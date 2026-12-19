@@ -258,11 +258,17 @@ td.ord-thumbcell.sel{box-shadow:inset 0 0 0 1px var(--pri)}
 .orders-layout .filters{margin-bottom:0;padding:0 2px;gap:5px}
 .orders-layout .filters input{height:24px !important;padding:2px 8px}
 .orders-layout .filters{flex-wrap:wrap}
-.sf-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:12px;color:var(--sub);cursor:pointer;line-height:1.4}
-.sf-chip:hover{border-color:#c9d2e2;color:var(--ink)}
-.sf-chip.on-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
-.sf-chip.on-warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:700}
-.sf-chip.on-dan{background:var(--dan-bg);border-color:var(--dan);color:var(--dan);font-weight:700}
+.sf-chip{border:1px solid transparent;border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.4;transition:filter .12s}
+.sf-chip:hover{filter:brightness(.94)}
+.sf-chip:active{filter:brightness(.88)}
+.sf-chip.c-ok{background:var(--ok-bg);color:var(--ok)}
+.sf-chip.c-warn{background:var(--warn-bg);color:var(--warn)}
+.sf-chip.c-dan{background:var(--dan-bg);color:var(--dan)}
+.sf-chip.on{color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sf-chip.on::before{content:"✓ "}
+.sf-chip.on.c-ok{background:var(--ok)}
+.sf-chip.on.c-warn{background:var(--warn)}
+.sf-chip.on.c-dan{background:var(--dan)}
 .orders-layout .card{flex:1;min-height:0;margin-bottom:0}
 #ordBox{height:100%;max-height:none}
 .orders-layout .pager{margin-top:auto;flex:0 0 auto;padding-bottom:12px}
@@ -1904,7 +1910,7 @@ function goOrdersByView(v){
 let FORM_DIRTY = false;
 function markFormDirty(){ FORM_DIRTY = true; }
 function clearFormDirty(){ FORM_DIRTY = false; }
-let ORDER_SORT = { key:"createdAt", dir:"desc" };
+let ORDER_SORT = { key:"__due", dir:"asc" }; // 默认按紧急度排序：超时在前，其次预警、正常
 const PAGE_SIZE_KEY = "orderPageSizeV1";
 let PAGE_SIZE = 0;
 try{ PAGE_SIZE = Number(localStorage.getItem(PAGE_SIZE_KEY)) || 20; }catch{ PAGE_SIZE = 20; }
@@ -3068,7 +3074,10 @@ function peopleBar(o){
     + item("ppl-d","🎨","设计",p.designer)
     + (o.needModeling ? item("ppl-r","🧊","渲染",p.renderer) : "");
 }
+// 紧急度排名：超时(0) > 预警(1) > 正常(2) > 无期限(3)，用于默认「紧急优先」排序
+function dueRank(o){ const t=workOrderStatus(o); return t==="超时"?0:t==="预警"?1:t==="正常"?2:3; }
 const ORDER_SORT_DEFS = {
+  __due: o=>dueRank(o),
   createdAt: o=>new Date(o.createdAt).getTime(),
   completedAt: o=>{ const t=o.completedAt||o.submittedAt||o.createdAt; return t?new Date(t).getTime():0; },
   expectedDelivery: o=>new Date(o.expectedDelivery||o.deadline).getTime(),
@@ -3320,10 +3329,11 @@ function viewOrders(){
       <input type="date" id="fDT" value="${esc(ORDER_FILTER.dt)}" style="width:132px;height:26px;font-size:12px">
       <span class="tsub fw6" style="margin-left:10px;font-size:12px">工期状态</span>
       <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-        <button class="sf-chip${ORD_DUE.includes("正常")?" on-ok":""}" onclick="toggleDueFilter('正常')">正常 ${_dueC["正常"]}</button>
-        <button class="sf-chip${ORD_DUE.includes("预警")?" on-warn":""}" onclick="toggleDueFilter('预警')">预警 ${_dueC["预警"]}</button>
-        <button class="sf-chip${ORD_DUE.includes("超时")?" on-dan":""}" onclick="toggleDueFilter('超时')">超时 ${_dueC["超时"]}</button>
+        <button class="sf-chip c-ok${ORD_DUE.includes("正常")?" on":""}" onclick="toggleDueFilter('正常')">正常 ${_dueC["正常"]}</button>
+        <button class="sf-chip c-warn${ORD_DUE.includes("预警")?" on":""}" onclick="toggleDueFilter('预警')">预警 ${_dueC["预警"]}</button>
+        <button class="sf-chip c-dan${ORD_DUE.includes("超时")?" on":""}" onclick="toggleDueFilter('超时')">超时 ${_dueC["超时"]}</button>
       </span>
+      ${ORDER_SORT.key!=="__due"?`<button class="btn btn-line btn-sm" style="height:26px;margin-left:4px" onclick="resetDueSort()" title="恢复默认排序：超时在前，其次预警、正常">↩ 紧急优先</button>`:""}
       ${ORD_JUMP_SELF?`<button class="btn btn-line btn-sm" style="margin-left:8px;height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">只看本人 ✕</button>`:""}
       ${ORD_PRODUCING_ONLY?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">仅制作中 ✕</button>`:""}
       ${ORD_JUMP&&ORD_JUMP.label?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="工作台卡片带入的一次性筛选，点击解除">${esc(ORD_JUMP.label)} ✕</button>`:""}
@@ -3356,6 +3366,7 @@ function viewOrders(){
 
 let ORD_DUE = [];
 function toggleDueFilter(t){ const i=ORD_DUE.indexOf(t); if(i>=0) ORD_DUE.splice(i,1); else ORD_DUE.push(t); ORDER_FILTER.page=1; render(); }
+function resetDueSort(){ ORDER_SORT={key:"__due",dir:"asc"}; ORDER_FILTER.page=1; render(); }
 function dueCountsOf(base){ const cc={"正常":0,"预警":0,"超时":0}; (base||[]).forEach(o=>{ const t=workOrderStatus(o); if(t) cc[t]++; }); return cc; }
 function resetOrderFilter(){
   ORDER_FILTER = { status:"", q:"", priority:"", time:"", type:"", assignee:"", requester:"", cf:"", ct:"", df:"", dt:"", colf:{}, page:1 };
