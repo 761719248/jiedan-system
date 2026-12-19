@@ -1,7 +1,6 @@
 @echo off
-chcp 65001 >nul
-cd /d "S:\工作表\接单流程系统\服务端版_交付_20261214"
-echo 正在存档当前所有文件...
+cd /d "S:\������\�ӵ�����ϵͳ\����˰�_����_20261214"
+echo ���ڴ浵��ǰ�����ļ������Ժ�...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto-history.ps1"
-echo 存档完成，可关闭本窗口。
+echo �浵��ɣ����Թرձ����ڡ�
 pause
