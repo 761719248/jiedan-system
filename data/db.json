@@ -6606,6 +6606,79 @@
       ],
       "actualHours": 0,
       "renderer": "刘嘉兴"
+    },
+    {
+      "id": "20261220-TMND-017",
+      "title": "【测】第1轮测试单-主图",
+      "desc": "",
+      "createdBy": "系统管理员",
+      "createdAt": "2026-12-19T20:26:52.692Z",
+      "requester": "测试员",
+      "department": "测试员",
+      "projectGroup": "天猫-古士臣-女用",
+      "designType": "主图",
+      "goodsLevel": "A级",
+      "sheetCount": 1,
+      "sizeSpec": "",
+      "needModeling": false,
+      "durationDays": 1,
+      "expectedDelivery": "2026-12-20T20:26:52.692Z",
+      "priority": "加急-普通货品",
+      "urgentReason": "",
+      "remark": "",
+      "workTable": "情趣",
+      "estimateHours": 8,
+      "estimatedStart": "2026-12-19T20:26:52.692Z",
+      "deadline": "2026-12-20T20:26:52.692Z",
+      "assignee": "李文杰",
+      "collaborators": [],
+      "designer": "李文杰",
+      "renderer": "",
+      "status": "待接单",
+      "version": 1,
+      "suspendedAt": null,
+      "suspendReason": "",
+      "suspendedTotal": 0,
+      "startedAt": null,
+      "completedAt": null,
+      "submittedAt": null,
+      "reviewInfo": null,
+      "acceptInfo": null,
+      "renderReview": null,
+      "designReview": null,
+      "renderDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "designDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "deliveryPath": "",
+      "previewImages": [],
+      "reworkCount": 0,
+      "reworkRecords": [],
+      "changeRequests": [],
+      "subOrders": [],
+      "logs": [
+        {
+          "id": "mxuvbel0itkdl",
+          "at": "2026-12-19T20:26:52.692Z",
+          "by": "系统管理员",
+          "action": "创建工单",
+          "detail": "提交需求，项目无负责人配置，暂挂平面主管 李文杰"
+        }
+      ],
+      "actualHours": 0,
+      "attachments": [
+        {
+          "id": "mxuvbekz90v5s",
+          "name": "测试附件-第1轮.txt",
+          "size": "0.0 KB",
+          "type": "text/plain",
+          "url": "/uploads/superadmin/2026-12/mxuvbekxhx9d8.txt"
+        }
+      ]
     }
   ],
   "members": [
@@ -8137,8 +8210,8 @@
     }
   ],
   "schemaVersion": 20,
-  "autoNo": 16,
-  "rev": 260,
+  "autoNo": 17,
+  "rev": 261,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9132,9 +9205,10 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T20:06:56.454Z",
+  "updatedAt": "2026-12-19T20:26:52.692Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
+      "测试员",
       "周千宇"
     ],
     "mwvwuiw8gfg4a": [
