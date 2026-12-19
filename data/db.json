@@ -8112,7 +8112,7 @@
   ],
   "schemaVersion": 20,
   "autoNo": 16,
-  "rev": 235,
+  "rev": 247,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -8131,7 +8131,7 @@
       },
       "orderSort": {
         "key": "createdAt",
-        "dir": "asc"
+        "dir": "desc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8143,11 +8143,11 @@
         "deliver",
         "dstage",
         "dimg",
+        "rno",
         "mstage",
         "mimg",
         "pstage",
-        "pimg",
-        "rno"
+        "pimg"
       ],
       "sheetZoom": 1,
       "ordColWidths": {
@@ -8196,8 +8196,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8231,7 +8231,7 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
+        "key": "__due",
         "dir": "asc"
       },
       "pageSize": 50,
@@ -8297,8 +8297,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8363,8 +8363,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8429,8 +8429,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8495,8 +8495,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8561,8 +8561,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8627,8 +8627,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8693,8 +8693,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8757,8 +8757,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8823,8 +8823,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8865,8 +8865,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8929,8 +8929,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "createdAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -8993,8 +8993,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -9057,8 +9057,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "completedAt",
-        "dir": "desc"
+        "key": "__due",
+        "dir": "asc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -9106,7 +9106,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T19:13:40.217Z",
+  "updatedAt": "2026-12-19T19:40:28.366Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "周千宇"
