@@ -1020,7 +1020,7 @@ body.side-collapsed .side-sec::after{content:"·"}
       <button class="top-tab" data-page="analytics">数据看板</button>
     </nav>
     <div class="top-right">
-      <button class="fb-quick" id="fbQuickBtn" onclick="toggleFeedbackFloat()" title="遇到问题随时反馈，可贴截图"><span class="fbq-ic">✍️</span>问题反馈<span class="fbq-dot" id="fbQuickDot" style="display:none"></span></button>
+      <button class="fb-quick" id="fbQuickBtn" onclick="toggleFeedbackFloat()" title="遇到问题随时反馈，可贴截图"><span class="fbq-ic"></span>问题反馈<span class="fbq-dot" id="fbQuickDot" style="display:none"></span></button>
       <div class="role-box" id="testViewBox" style="display:none">
         <label>测试视角</label>
         <select id="testUserSelect" onchange="switchTestUser(this.value)">
@@ -1056,7 +1056,7 @@ body.side-collapsed .side-sec::after{content:"·"}
   <!-- 悬浮问题反馈窗（任意页面可调用，支持悬停贴截图） -->
   <div class="fb-float" id="fbFloat">
     <div class="fbf-head" id="fbFloatHead">
-      <div class="fbf-ic">✍️</div>
+      <div class="fbf-ic"></div>
       <div><div class="fbf-title">快速问题反馈</div><div class="fbf-sub">可拖动 · 截图粘贴后边看边写</div></div>
       <div class="fbf-sp"></div>
       <button class="fbf-btn" onclick="toggleFeedbackFloat()" title="最小化（保留在页面）">—</button>
@@ -1078,7 +1078,7 @@ body.side-collapsed .side-sec::after{content:"·"}
     </div>
   </div>
   <div class="fbf-mini" id="fbFloatMini">
-    <button class="fb-quick" onclick="toggleFeedbackFloat()"><span class="fbq-ic">✍️</span>问题反馈</button>
+    <button class="fb-quick" onclick="toggleFeedbackFloat()"><span class="fbq-ic"></span>问题反馈</button>
   </div>
 </div>
 
@@ -2925,7 +2925,7 @@ function viewWorkbench(){
         <h2 style="font-size:20px">工作台</h2>
         <div class="tsub mt8">你好，${esc(name)}（${esc(curRoleName())}） · ${fmtDT(new Date())}</div>
       </div>
-      <button class="btn btn-pri" onclick="go('neworder')">➕ 新建工单</button>
+      <button class="btn btn-pri" onclick="go('neworder')">新建工单</button>
     </div>
 
     ${overdue.length ? `
@@ -5697,7 +5697,7 @@ function viewMyWorkYunying(){
         <span class="mw-title">${titleTxt}</span>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           ${userPicker}
-          <button class="btn btn-pri" onclick="go('neworder')">➕ 新建工单</button>
+          <button class="btn btn-pri" onclick="go('neworder')">新建工单</button>
         </div>
       </div>
     </div>
@@ -5711,7 +5711,7 @@ function viewMyWorkYunying(){
    <div class="mw-scroll" id="mwScroll">
     <div class="card" style="padding:0">
       ${list.length ? workbenchOrderTableHTML(list) : `
-        <div class="empty" style="padding:40px 20px"><div class="em-ic">🎉</div>暂无在手订单，一切就绪<button class="btn btn-pri btn-sm mt16" onclick="go('neworder')">➕ 新建工单</button></div>`}
+        <div class="empty" style="padding:40px 20px"><div class="em-ic">🎉</div>暂无在手订单，一切就绪<button class="btn btn-pri btn-sm mt16" onclick="go('neworder')">新建工单</button></div>`}
     </div>
    </div>
    ${floatNavHTML()}
@@ -5772,7 +5772,7 @@ function viewMyWork(){
             <span class="mw-yrnum">${curYear}</span>
             <button class="mw-yrbtn" onclick="shiftWorkYear(1)" title="下一年">›</button>
           </div>
-          <button class="btn btn-pri" ${mLocked?"disabled":""} onclick="addManualWork()">➕ 记一项</button>
+          <button class="btn btn-pri" ${mLocked?"disabled":""} onclick="addManualWork()">记一项</button>
           <button class="btn" onclick="exportMyCsv()">⬇ 导出</button>
           <a class="btn btn-line" href="/api/export/perf?month=${month}&userId=${viewUid}">📊 绩效表</a>
           <a class="btn btn-line" href="/api/export/imgs?month=${month}&userId=${viewUid}">🖼 图片包</a>
@@ -6927,7 +6927,7 @@ function viewDispatch(){
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <div class="wt-tabs"><button class="wt-tab${dispatchWorkTable==='情趣'?' active':''}" onclick="switchDispatchTable('情趣')">情趣</button><button class="wt-tab${dispatchWorkTable==='计生'?' active':''}" onclick="switchDispatchTable('计生')">计生</button></div>
-        ${assignScope() ? '<button class="btn btn-pri" onclick="openAssignTaskModal()">➕ 安排新任务</button>' : ""}
+        ${assignScope() ? '<button class="btn btn-pri" onclick="openAssignTaskModal()">安排新任务</button>' : ""}
       </div>
     </div>
     <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:16px;align-items:start">
@@ -6976,7 +6976,7 @@ function viewAccounts(){
         <h2 style="font-size:20px">账号管理</h2>
         <div class="tsub mt8">增删改账号、分配职称、启停、改密。你的操作范围不会超过你被下放的权限</div>
       </div>
-      ${canAdmin("user_add") ? `<button class="btn btn-pri" onclick="openUserModal()">➕ 添加账号</button>` : ""}
+      ${canAdmin("user_add") ? `<button class="btn btn-pri" onclick="openUserModal()">添加账号</button>` : ""}
     </div>
 
     <div class="warn-banner" style="background:var(--pri-bg);border-color:#c9d8ff">
@@ -7207,7 +7207,7 @@ function viewRoles(){
         <h2 style="font-size:20px">职称管理</h2>
         <div class="tsub mt8">自定义职称（主管/总监/小组长…），每个职称一套权限；可随时增删改</div>
       </div>
-      ${canAdmin("roles") ? `<button class="btn btn-pri" onclick="openRoleModal()">➕ 新建职称</button>` : ""}
+      ${canAdmin("roles") ? `<button class="btn btn-pri" onclick="openRoleModal()">新建职称</button>` : ""}
     </div>
 
     <div class="grid g3">
@@ -7342,7 +7342,7 @@ function viewNotices(){
         <div class="tsub mt8">${canMg?"发布、置顶、设有效期；全员登录后可见未读提示":"查看公司公告，点击标题可标记已读"}</div>
       </div>
       <div class="btn-row">
-        ${canMg ? `<button class="btn btn-pri" onclick="openNoticeModal()">➕ 发布公告</button>` : ""}
+        ${canMg ? `<button class="btn btn-pri" onclick="openNoticeModal()">发布公告</button>` : ""}
         ${all.some(a=>!(a.readBy||[]).includes(meId)) ? `<button class="btn btn-line" onclick="markAllRead()">全部标记已读</button>` : ""}
       </div>
     </div>
@@ -7747,7 +7747,7 @@ ${holCalendarCard(f, editable)}
           <div class="flex aic gap8 mt8">
             <input id="ft_${g.key}" placeholder="新标签名，回车添加" style="border:1px solid var(--line);border-radius:8px;padding:7px 11px;width:220px"
               onkeydown="if(event.key==='Enter')fieldAddTag('${g.key}')">
-            <button class="btn btn-line btn-sm" onclick="fieldAddTag('${g.key}')">➕ 添加</button>
+            <button class="btn btn-line btn-sm" onclick="fieldAddTag('${g.key}')">添加</button>
           </div>` : ""}
         </div>`).join("")}
     </div>
@@ -7777,7 +7777,7 @@ ${holCalendarCard(f, editable)}
         </tbody>
       </table></div>
       ${editable ? `
-      <button class="btn btn-line btn-sm mt12" onclick="fieldAddType()">➕ 添加设计类型</button>
+      <button class="btn btn-line btn-sm mt12" onclick="fieldAddType()">添加设计类型</button>
       <div class="mt12" style="max-width:320px">
         <div class="fw6 fs13 mb8">预警比例 <span class="tsub fw6">· 工期用到这个比例后转为「预警」</span></div>
         <input id="ft_warn" type="number" min="1" max="99" value="${Math.round(f.warnRatio*100)}"
@@ -7802,7 +7802,7 @@ ${holCalendarCard(f, editable)}
           </tr>`).join("") || `<tr><td colspan="5"><div class="empty">暂无项目分工，点下方按钮添加</div></td></tr>`}
         </tbody>
       </table></div>
-      ${editable?`<button class="btn btn-line btn-sm mt12" onclick="fieldAddProjLead()">➕ 添加项目</button>`:""}
+      ${editable?`<button class="btn btn-line btn-sm mt12" onclick="fieldAddProjLead()">添加项目</button>`:""}
     </div>
 
     <div class="card mt16">
@@ -7820,7 +7820,7 @@ ${holCalendarCard(f, editable)}
           </tr>`).join("") || `<tr><td colspan="5"><div class="empty">暂无个人分工，点下方按钮添加</div></td></tr>`}
         </tbody>
       </table></div>
-      ${editable?`<button class="btn btn-line btn-sm mt12" onclick="fieldAddMemberAssign()">➕ 添加成员分工</button>`:""}
+      ${editable?`<button class="btn btn-line btn-sm mt12" onclick="fieldAddMemberAssign()">添加成员分工</button>`:""}
     </div>
   `;
 }
@@ -7948,7 +7948,7 @@ function viewScoreTpl(){
           </tr>`).join("") || `<tr><td colspan="5"><div class="empty">暂无档位，请添加</div></td></tr>`}
       </tbody>
     </table></div>
-    <button class="btn btn-line btn-sm mt12" onclick="addScoreLevel()">➕ 添加档位</button>
+    <button class="btn btn-line btn-sm mt12" onclick="addScoreLevel()">添加档位</button>
   </div>
   ${scoreTplAdjustLog()}`;
 }
@@ -9613,7 +9613,7 @@ let CMDK_ITEMS = [], CMDK_SEL = 0;
 function cmdkAvailable(){
   const items = [];
   PAGE_DEFS.forEach(d=>{ if(canPage(d.key)) items.push({ icon:d.icon, label:d.label, group:"页面", run:()=>go(d.key) }); });
-  if(canPage("neworder")) items.push({ icon:"➕", label:"新建工单", group:"操作", run:()=>go("neworder") });
+  if(canPage("neworder")) items.push({ icon:"", label:"新建工单", group:"操作", run:()=>go("neworder") });
   return items;
 }
 function openCmdk(){
