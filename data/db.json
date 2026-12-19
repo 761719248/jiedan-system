@@ -4438,119 +4438,6 @@
       "renderer": ""
     },
     {
-      "id": "20261212-042",
-      "title": "安全套 主图套图",
-      "desc": "谢大鸿 提交：天猫-女用-跳蛋 · 主图 1 张。备注：新品上架。需建模渲染。按平台规范制作。",
-      "requester": "谢大鸿",
-      "createdBy": "谢大鸿",
-      "createdAt": "2026-12-12T06:00:00.000Z",
-      "department": "市场运营部",
-      "projectGroup": "天猫-女用-跳蛋",
-      "designType": "主图",
-      "goodsLevel": "普通货品",
-      "sheetCount": 1,
-      "sizeSpec": "800×800px 主图",
-      "expectedDelivery": "2026-12-22T10:00:00.000Z",
-      "priority": "普通货品",
-      "urgentReason": "",
-      "estimateHours": 2,
-      "estimatedStart": "2026-12-12T04:00:00.000Z",
-      "deadline": "2026-12-22T10:00:00.000Z",
-      "assignee": "刘嘉兴",
-      "designer": "周梓端",
-      "needModeling": true,
-      "collaborators": [],
-      "status": "待渲染",
-      "version": 1,
-      "suspendedAt": null,
-      "suspendReason": "",
-      "suspendedTotal": 0,
-      "startedAt": "2026-12-12T05:00:00.000Z",
-      "completedAt": null,
-      "submittedAt": null,
-      "renderStartedAt": "2026-12-12T07:00:00.000Z",
-      "reviewInfo": null,
-      "acceptInfo": null,
-      "renderReview": null,
-      "designReview": null,
-      "renderDelivery": {
-        "images": [],
-        "sharePath": ""
-      },
-      "designDelivery": {
-        "images": [],
-        "sharePath": "\\\\192.168.10.224\\平台电商中心\\情趣素材\\天猫-女用-跳蛋\\平面图\\2026-12"
-      },
-      "deliveryPath": "",
-      "previewImages": [
-        "/uploads/zhouziduan/2026-12/dme7pxw6b.jpg"
-      ],
-      "reworkCount": 0,
-      "reworkRecords": [],
-      "changeRequests": [],
-      "subOrders": [],
-      "logs": [
-        {
-          "id": "txful3c",
-          "at": "2026-12-12T06:00:00.000Z",
-          "by": "谢大鸿",
-          "action": "创建工单",
-          "detail": "提交需求（谢大鸿）"
-        },
-        {
-          "id": "a59qr7w",
-          "at": "2026-12-12T03:00:00.000Z",
-          "by": "李主管",
-          "action": "受理排期",
-          "detail": "排期通过"
-        },
-        {
-          "id": "8o31w1e",
-          "at": "2026-12-12T04:00:00.000Z",
-          "by": "李主管",
-          "action": "派单",
-          "detail": "分配给设计师 周梓端"
-        },
-        {
-          "id": "4njo4l0",
-          "at": "2026-12-12T05:00:00.000Z",
-          "by": "周梓端",
-          "action": "接单确认",
-          "detail": "确认接单，开始平面设计"
-        },
-        {
-          "id": "r479j5y",
-          "at": "2026-12-12T06:00:00.000Z",
-          "by": "周梓端",
-          "action": "发起建模",
-          "detail": "指派建模师 刘嘉兴"
-        },
-        {
-          "id": "91cg8j6",
-          "at": "2026-12-12T07:00:00.000Z",
-          "by": "刘嘉兴",
-          "action": "开始渲染",
-          "detail": "建模渲染开始"
-        },
-        {
-          "id": "mxk403j0laaxt",
-          "at": "2026-12-12T07:44:33.756Z",
-          "by": "系统管理员",
-          "action": "更新平面交付物",
-          "detail": "图片 0 张，地址 \\\\192.168.10.224\\平台电商中心\\情趣素材\\天猫-女用-跳蛋\\平面图\\2026-12"
-        },
-        {
-          "id": "migmxun82f54vyl",
-          "at": "2026-12-19T16:40:20.033Z",
-          "by": "系统",
-          "action": "交期调整",
-          "detail": "工期改为按工作日计算：交付日顺延 2 天（原区间内含 2 个休息日）"
-        }
-      ],
-      "actualHours": 0,
-      "renderer": "刘嘉兴"
-    },
-    {
       "id": "20261207-043",
       "title": "星钻震动棒 主图优化",
       "desc": "谢大鸿 提交：天猫-女用-跳蛋 · 主图 1 张。备注：新品上架。需建模渲染。按平台规范制作。",
@@ -5818,98 +5705,6 @@
       }
     },
     {
-      "id": "20261212-054",
-      "title": "安全套 主图套图",
-      "desc": "梁焜钦 提交：天猫-古士臣-男用 · 主图 1 张。需建模渲染。按平台规范制作。",
-      "requester": "梁焜钦",
-      "createdBy": "梁焜钦",
-      "createdAt": "2026-12-12T06:00:00.000Z",
-      "department": "市场运营部",
-      "projectGroup": "天猫-古士臣-男用",
-      "designType": "主图",
-      "goodsLevel": "普通货品",
-      "sheetCount": 1,
-      "sizeSpec": "800×800px 主图",
-      "expectedDelivery": "2026-12-25T10:00:00.000Z",
-      "priority": "普通货品",
-      "urgentReason": "",
-      "estimateHours": 2,
-      "estimatedStart": "2026-12-12T04:00:00.000Z",
-      "deadline": "2026-12-25T10:00:00.000Z",
-      "assignee": "杨宗迪",
-      "designer": "杨宗迪",
-      "needModeling": true,
-      "collaborators": [],
-      "status": "待接单",
-      "version": 1,
-      "suspendedAt": null,
-      "suspendReason": "",
-      "suspendedTotal": 0,
-      "startedAt": null,
-      "completedAt": null,
-      "submittedAt": null,
-      "renderStartedAt": null,
-      "reviewInfo": null,
-      "acceptInfo": null,
-      "renderReview": null,
-      "designReview": null,
-      "renderDelivery": {
-        "images": [],
-        "sharePath": ""
-      },
-      "designDelivery": {
-        "images": [],
-        "sharePath": ""
-      },
-      "deliveryPath": "",
-      "previewImages": [
-        "/uploads/yangzongdi/2026-12/dms5qsar0.webp"
-      ],
-      "reworkCount": 0,
-      "reworkRecords": [],
-      "changeRequests": [],
-      "subOrders": [],
-      "logs": [
-        {
-          "id": "aas3q4e",
-          "at": "2026-12-12T06:00:00.000Z",
-          "by": "梁焜钦",
-          "action": "创建工单",
-          "detail": "提交需求（梁焜钦）"
-        },
-        {
-          "id": "l8xaonj",
-          "at": "2026-12-12T03:00:00.000Z",
-          "by": "李主管",
-          "action": "受理排期",
-          "detail": "排期通过"
-        },
-        {
-          "id": "e5dkq8w",
-          "at": "2026-12-12T04:00:00.000Z",
-          "by": "李主管",
-          "action": "派单",
-          "detail": "分配给设计师 杨宗迪"
-        },
-        {
-          "id": "9yqwzly",
-          "at": "2026-12-12T06:00:00.000Z",
-          "by": "杨宗迪",
-          "action": "发起建模",
-          "detail": "指派建模师 贾文磊"
-        },
-        {
-          "id": "migmxun82f5tmhk",
-          "at": "2026-12-19T16:40:20.033Z",
-          "by": "系统",
-          "action": "交期调整",
-          "detail": "工期改为按工作日计算：交付日顺延 3 天（原区间内含 3 个休息日）"
-        }
-      ],
-      "actualHours": 0,
-      "renderer": "贾文磊"
-    },
-    {
       "id": "20261207-055",
       "title": "星钻震动棒 主图优化",
       "desc": "欧湘 提交：天猫-女用-器具 · 主图 1 张。需建模渲染。按平台规范制作。",
@@ -6606,6 +6401,211 @@
       ],
       "actualHours": 0,
       "renderer": "何榆安"
+    },
+    {
+      "id": "20261212-054",
+      "title": "安全套 主图套图",
+      "desc": "梁焜钦 提交：天猫-古士臣-男用 · 主图 1 张。需建模渲染。按平台规范制作。",
+      "requester": "梁焜钦",
+      "createdBy": "梁焜钦",
+      "createdAt": "2026-12-12T06:00:00.000Z",
+      "department": "市场运营部",
+      "projectGroup": "天猫-古士臣-男用",
+      "designType": "主图",
+      "goodsLevel": "普通货品",
+      "sheetCount": 1,
+      "sizeSpec": "800×800px 主图",
+      "expectedDelivery": "2026-12-25T10:00:00.000Z",
+      "priority": "普通货品",
+      "urgentReason": "",
+      "estimateHours": 2,
+      "estimatedStart": "2026-12-12T04:00:00.000Z",
+      "deadline": "2026-12-25T10:00:00.000Z",
+      "assignee": "杨宗迪",
+      "designer": "杨宗迪",
+      "needModeling": true,
+      "collaborators": [],
+      "status": "待接单",
+      "version": 1,
+      "suspendedAt": null,
+      "suspendReason": "",
+      "suspendedTotal": 0,
+      "startedAt": null,
+      "completedAt": null,
+      "submittedAt": null,
+      "renderStartedAt": null,
+      "reviewInfo": null,
+      "acceptInfo": null,
+      "renderReview": null,
+      "designReview": null,
+      "renderDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "designDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "deliveryPath": "",
+      "previewImages": [
+        "/uploads/yangzongdi/2026-12/dms5qsar0.webp"
+      ],
+      "reworkCount": 0,
+      "reworkRecords": [],
+      "changeRequests": [],
+      "subOrders": [],
+      "logs": [
+        {
+          "id": "aas3q4e",
+          "at": "2026-12-12T06:00:00.000Z",
+          "by": "梁焜钦",
+          "action": "创建工单",
+          "detail": "提交需求（梁焜钦）"
+        },
+        {
+          "id": "l8xaonj",
+          "at": "2026-12-12T03:00:00.000Z",
+          "by": "李主管",
+          "action": "受理排期",
+          "detail": "排期通过"
+        },
+        {
+          "id": "e5dkq8w",
+          "at": "2026-12-12T04:00:00.000Z",
+          "by": "李主管",
+          "action": "派单",
+          "detail": "分配给设计师 杨宗迪"
+        },
+        {
+          "id": "9yqwzly",
+          "at": "2026-12-12T06:00:00.000Z",
+          "by": "杨宗迪",
+          "action": "发起建模",
+          "detail": "指派建模师 贾文磊"
+        },
+        {
+          "id": "migmxun82f5tmhk",
+          "at": "2026-12-19T16:40:20.033Z",
+          "by": "系统",
+          "action": "交期调整",
+          "detail": "工期改为按工作日计算：交付日顺延 3 天（原区间内含 3 个休息日）"
+        }
+      ],
+      "actualHours": 0,
+      "renderer": "贾文磊"
+    },
+    {
+      "id": "20261212-042",
+      "title": "安全套 主图套图",
+      "desc": "谢大鸿 提交：天猫-女用-跳蛋 · 主图 1 张。备注：新品上架。需建模渲染。按平台规范制作。",
+      "requester": "谢大鸿",
+      "createdBy": "谢大鸿",
+      "createdAt": "2026-12-12T06:00:00.000Z",
+      "department": "市场运营部",
+      "projectGroup": "天猫-女用-跳蛋",
+      "designType": "主图",
+      "goodsLevel": "普通货品",
+      "sheetCount": 1,
+      "sizeSpec": "800×800px 主图",
+      "expectedDelivery": "2026-12-22T10:00:00.000Z",
+      "priority": "普通货品",
+      "urgentReason": "",
+      "estimateHours": 2,
+      "estimatedStart": "2026-12-12T04:00:00.000Z",
+      "deadline": "2026-12-22T10:00:00.000Z",
+      "assignee": "刘嘉兴",
+      "designer": "周梓端",
+      "needModeling": true,
+      "collaborators": [],
+      "status": "待渲染",
+      "version": 1,
+      "suspendedAt": null,
+      "suspendReason": "",
+      "suspendedTotal": 0,
+      "startedAt": "2026-12-12T05:00:00.000Z",
+      "completedAt": null,
+      "submittedAt": null,
+      "renderStartedAt": "2026-12-12T07:00:00.000Z",
+      "reviewInfo": null,
+      "acceptInfo": null,
+      "renderReview": null,
+      "designReview": null,
+      "renderDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "designDelivery": {
+        "images": [],
+        "sharePath": "\\\\192.168.10.224\\平台电商中心\\情趣素材\\天猫-女用-跳蛋\\平面图\\2026-12"
+      },
+      "deliveryPath": "",
+      "previewImages": [
+        "/uploads/zhouziduan/2026-12/dme7pxw6b.jpg"
+      ],
+      "reworkCount": 0,
+      "reworkRecords": [],
+      "changeRequests": [],
+      "subOrders": [],
+      "logs": [
+        {
+          "id": "txful3c",
+          "at": "2026-12-12T06:00:00.000Z",
+          "by": "谢大鸿",
+          "action": "创建工单",
+          "detail": "提交需求（谢大鸿）"
+        },
+        {
+          "id": "a59qr7w",
+          "at": "2026-12-12T03:00:00.000Z",
+          "by": "李主管",
+          "action": "受理排期",
+          "detail": "排期通过"
+        },
+        {
+          "id": "8o31w1e",
+          "at": "2026-12-12T04:00:00.000Z",
+          "by": "李主管",
+          "action": "派单",
+          "detail": "分配给设计师 周梓端"
+        },
+        {
+          "id": "4njo4l0",
+          "at": "2026-12-12T05:00:00.000Z",
+          "by": "周梓端",
+          "action": "接单确认",
+          "detail": "确认接单，开始平面设计"
+        },
+        {
+          "id": "r479j5y",
+          "at": "2026-12-12T06:00:00.000Z",
+          "by": "周梓端",
+          "action": "发起建模",
+          "detail": "指派建模师 刘嘉兴"
+        },
+        {
+          "id": "91cg8j6",
+          "at": "2026-12-12T07:00:00.000Z",
+          "by": "刘嘉兴",
+          "action": "开始渲染",
+          "detail": "建模渲染开始"
+        },
+        {
+          "id": "mxk403j0laaxt",
+          "at": "2026-12-12T07:44:33.756Z",
+          "by": "系统管理员",
+          "action": "更新平面交付物",
+          "detail": "图片 0 张，地址 \\\\192.168.10.224\\平台电商中心\\情趣素材\\天猫-女用-跳蛋\\平面图\\2026-12"
+        },
+        {
+          "id": "migmxun82f54vyl",
+          "at": "2026-12-19T16:40:20.033Z",
+          "by": "系统",
+          "action": "交期调整",
+          "detail": "工期改为按工作日计算：交付日顺延 2 天（原区间内含 2 个休息日）"
+        }
+      ],
+      "actualHours": 0,
+      "renderer": "刘嘉兴"
     }
   ],
   "members": [
@@ -7206,7 +7206,8 @@
           "backup": false,
           "adjustlog": false,
           "daily": false,
-          "monthlock": false
+          "monthlock": false,
+          "order_ops": false
         }
       }
     },
@@ -7262,7 +7263,8 @@
           "backup": false,
           "adjustlog": false,
           "daily": true,
-          "monthlock": true
+          "monthlock": true,
+          "order_ops": false
         }
       }
     },
@@ -7318,7 +7320,8 @@
           "backup": false,
           "adjustlog": false,
           "daily": false,
-          "monthlock": false
+          "monthlock": false,
+          "order_ops": false
         }
       }
     },
@@ -7374,7 +7377,8 @@
           "backup": false,
           "adjustlog": false,
           "daily": false,
-          "monthlock": false
+          "monthlock": false,
+          "order_ops": false
         }
       }
     },
@@ -7430,7 +7434,8 @@
           "backup": true,
           "adjustlog": true,
           "daily": true,
-          "monthlock": true
+          "monthlock": true,
+          "order_ops": true
         }
       }
     }
@@ -8108,11 +8113,32 @@
       "by": "系统管理员",
       "action": "修改字段设置",
       "detail": "设计类型 5 项，项目分工 10 项，放假日历 休0 天 / 补班 0 天"
+    },
+    {
+      "id": "mxuu4c46t3xmk",
+      "at": "2026-12-19T19:53:23.286Z",
+      "by": "系统管理员",
+      "action": "批量删除工单",
+      "detail": "删除 2 张（20261212-042、20261212-054），已移入回收站"
+    },
+    {
+      "id": "mxuu66lcai1aq",
+      "at": "2026-12-19T19:54:49.440Z",
+      "by": "系统管理员",
+      "action": "回收站还原",
+      "detail": "order t_mxuu4c45a7xjo，还原文件 0"
+    },
+    {
+      "id": "mxuu68si1hwqp",
+      "at": "2026-12-19T19:54:52.290Z",
+      "by": "系统管理员",
+      "action": "回收站还原",
+      "detail": "order t_mxuu4c44goj2d，还原文件 0"
     }
   ],
   "schemaVersion": 20,
   "autoNo": 16,
-  "rev": 247,
+  "rev": 258,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -8149,7 +8175,7 @@
         "pstage",
         "pimg"
       ],
-      "sheetZoom": 1,
+      "sheetZoom": 0.9,
       "ordColWidths": {
         "mimg": 283,
         "mstage": 116,
@@ -9106,7 +9132,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T19:40:28.366Z",
+  "updatedAt": "2026-12-19T19:54:52.290Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "周千宇"

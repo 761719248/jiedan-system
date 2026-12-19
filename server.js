@@ -592,7 +592,7 @@ const STATUS_MIGRATE = {
   "待验收": "已完成", "已交付": "已完成", "已关闭": "已完成",
 };
 const NEW_STATUSES = ["待接单", "待设计", "设计中", "待渲染", "渲染中", "已完成"];
-const ADMIN_DEFS = ["users","user_add","user_edit","user_del","roles","grant","notice","settings","data","backup","adjustlog","daily","monthlock"];
+const ADMIN_DEFS = ["users","user_add","user_edit","user_del","roles","grant","notice","settings","data","backup","adjustlog","daily","monthlock","order_ops"];
 const PERM_GROUPS = ["pages", "actions", "admin"];
 const DEFAULT_SHOULD_DAYS = 22;                 // 未设置时的当月应工作天数兜底
 
@@ -2477,6 +2477,29 @@ function applyAction(user, body) {
       return { ok: true, itemId: it.id };
     }
     /* ---------- 同一天内交换两个条目的卡槽位置 ---------- */
+    /* ---------- 批量删除工单（仅管理员；删除进回收站，保留期内可还原） ---------- */
+    case "delete_orders": {
+      if (!can(user, "admin.order_ops")) return { ok: false, error: "无工单批量操作权限" };
+      const ids = Array.isArray(payload.ids) ? payload.ids.slice(0, 500).map(String) : [];
+      if (!ids.length) return { ok: false, error: "未选择工单" };
+      const idSet = new Set(ids);
+      const targets = DB.orders.filter((o) => idSet.has(o.id));
+      if (!targets.length) return { ok: false, error: "选中的工单不存在或已被删除" };
+      for (const o of targets) {
+        addToTrash({
+          kind: "order",
+          label: (o.title || o.orderNo || "工单") + "（" + (o.status || "") + "）",
+          deletedBy: user.name,
+          payload: { order: JSON.parse(JSON.stringify(o)) },
+          files: [],
+        });
+      }
+      DB.orders = DB.orders.filter((o) => !idSet.has(o.id));
+      const idsPrev = targets.slice(0, 10).map((o) => o.id).join("、") + (targets.length > 10 ? " 等" + targets.length + "张" : "");
+      audit(user.name, "批量删除工单", "删除 " + targets.length + " 张（" + idsPrev + "），已移入回收站");
+      saveDB();
+      return { ok: true };
+    }
     case "swap_work_slot": {
       const a = WORK.items.find((x) => x.id === payload.sourceId);
       const b = WORK.items.find((x) => x.id === payload.targetId);

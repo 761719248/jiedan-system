@@ -1497,6 +1497,7 @@ const ADMIN_DEFS = [
   { key:"notice",    label:"公告管理", desc:"发布/编辑/删除公告" },
   { key:"settings",  label:"字段设置", desc:"字段标签与排单工期" },
   { key:"data",      label:"数据管理", desc:"导入导出/清理工单数据" },
+  { key:"order_ops", label:"工单批量操作", desc:"工单中心勾选工单后批量删除/改状态/重新分配（仅管理员）" },
   { key:"backup",    label:"备份管理", desc:"备份/恢复/删除备份" },
   { key:"adjustlog", label:"调分留痕", desc:"查看管理者调分记录（仅管理者）" },
   { key:"daily",     label:"日常管理", desc:"工作天数/请假/表外加分" },
@@ -3198,17 +3199,37 @@ function pagerHTML(total,pages,cur){
     <button class="btn btn-line btn-sm" ${cur>=pages?"disabled":""} onclick="goPage(${cur+1})">下一页</button>
   </div>`;
 }
+/* 工单中心「批量操作」仅管理员可用：主管理员(isSuper) 或被勾选「工单批量操作」权限者 */
+function canOrderOps(){ return isSuper() || canAdmin("order_ops"); }
 function batchBarHTML(){
   const n=BATCH_IDS.size;
-  if(!n) return "";
+  if(!n || !canOrderOps()) return "";
   return `<div class="batch-bar">
     <b>已选 ${n} 项</b>
     <button class="btn btn-sm" onclick="batchCopyIds()">复制编号</button>
     <button class="btn btn-sm" onclick="batchDispatch()">批量派单（待接单）</button>
     <button class="btn btn-sm" onclick="batchStatusModal()">批量改状态</button>
     <button class="btn btn-sm" onclick="batchReassignModal()">批量重新分配</button>
+    <button class="btn btn-dan btn-sm" onclick="batchDeleteModal()">🗑 批量删除</button>
     <button class="btn btn-ghost btn-sm" onclick="clearBatch()">清空选择</button>
   </div>`;
+}
+/* 批量删除：先弹确认（列出前 5 个编号）；删除后进「数据管理→回收站」，保留期内可还原 */
+async function batchDeleteModal(){
+  const ids=[...BATCH_IDS];
+  if(!ids.length){ toast("请先在左侧勾选工单","warn"); return; }
+  if(!canOrderOps()){ toast("仅管理员可批量操作工单","err"); return; }
+  const orders=ids.map(id=>getOrder(id)).filter(Boolean);
+  if(!orders.length){ toast("选中的工单不存在或已被删除","err"); return; }
+  const prev=orders.slice(0,5).map(o=>o.id+"《"+(o.title||"")+"》").join("\n");
+  const more=orders.length>5?"\n……等共 "+orders.length+" 张":"";
+  const ok=await confirmDialog("确定删除选中的 "+orders.length+" 张工单？\n\n"+prev+more+"\n\n删除后会进入「数据管理 → 回收站」，保留期内可还原。",{title:"批量删除工单",okText:"删除"});
+  if(!ok) return;
+  const r=await apiAct("delete_orders",null,{ids:orders.map(o=>o.id)});
+  if(!r.ok){ toast(r.error||"删除失败","err"); return; }
+  BATCH_IDS.clear();
+  toast("已删除 "+orders.length+" 张工单，可在回收站还原");
+  render();
 }
 /* ---- 渲染编号填完后的「原地保留」 ----
    填完编号后工单立即转交建模，责任人变更会让这一行从当前表格（尤其「我的待办」）里消失，
@@ -3321,7 +3342,8 @@ function viewOrders(){
   const allChecked = pageRows.length>0 && pageRows.every(o=>BATCH_IDS.has(o.id));
   const _dueC = dueCountsOf(orderFilteredList(true));
   const anyModel = pageRows.some(ordModelReached);
-  const visCols = ["ck"];
+  const opsOn = canOrderOps();
+  const visCols = opsOn ? ["ck"] : [];
   ORD_COL_REG.forEach(([k,,def,cond])=>{
     if(!colOn(k)) return;
     if(cond==="model" && !anyModel) return;
@@ -3366,16 +3388,16 @@ function viewOrders(){
       <div id="ordBox" class="tbl-wrap tbl-fixed${ordRowStyle()==="card"?" ord-cardbox":""}"><div class="ord-canvas"><table class="tbl ord-tbl${ordRowStyle()==="card"?" ord-cardrows":ordRowStyle()==="zebra"?" ord-zebra":""}" style="width:${visCols.reduce((s,k)=>s+(ORD_COL_W[k]||ORD_COL_DEF[k]),0)}px">
         <colgroup>${visCols.map(k=>`<col data-col="${k}" style="width:${ORD_COL_W[k]||ORD_COL_DEF[k]}px">`).join("")}<col data-col="_fill" style="width:0px"></colgroup>
         <thead><tr class="ord-frow">
-          <th>${hasActiveColFilter()?`<button class="ord-fbtn on" title="清空全部列筛选" onclick="clearOrdColFilters()">✕</button>`:`<span class="ord-fhint">筛选</span>`}</th>
-          ${visCols.slice(1).map(k=>{const act=ordCfKeys(k).map(x=>ordCfVals(x)).filter(a=>a.length);const label=act.map(vs=>vs[0]+(vs.length>1?` +${vs.length-1}`:"")).join("·");return `<th><button class="ord-fbtn${act.length?" on":""}" data-k="${k}" title="筛选${ORD_TH_LABEL[k]||k}" onclick="openOrdColFilter(event,'${k}')">${ORD_F_ICON}${act.length?`<span class="ord-fval">${esc(label)}</span><span class="ord-fx" title="重置本列筛选" onclick="event.stopPropagation();clearOrdColFilter('${k}')">✕</span>`:""}</button></th>`;}).join("")}<th class="ord-fillcell"></th>
+          ${opsOn?`<th>${hasActiveColFilter()?`<button class="ord-fbtn on" title="清空全部列筛选" onclick="clearOrdColFilters()">✕</button>`:`<span class="ord-fhint">筛选</span>`}</th>`:""}
+          ${visCols.slice(opsOn?1:0).map(k=>{const act=ordCfKeys(k).map(x=>ordCfVals(x)).filter(a=>a.length);const label=act.map(vs=>vs[0]+(vs.length>1?` +${vs.length-1}`:"")).join("·");return `<th><button class="ord-fbtn${act.length?" on":""}" data-k="${k}" title="筛选${ORD_TH_LABEL[k]||k}" onclick="openOrdColFilter(event,'${k}')">${ORD_F_ICON}${act.length?`<span class="ord-fval">${esc(label)}</span><span class="ord-fx" title="重置本列筛选" onclick="event.stopPropagation();clearOrdColFilter('${k}')">✕</span>`:""}</button></th>`;}).join("")}<th class="ord-fillcell"></th>
         </tr><tr>
-          <th data-col="ck"><input type="checkbox" id="checkAllPage" ${allChecked?"checked":""}><span class="ord-resizer" onpointerdown="ordStartResize(event,'ck')"></span></th>
-          ${visCols.slice(1).map(ordThHTML).join("")}<th class="ord-fillcell"></th>
+          ${opsOn?`<th data-col="ck"><input type="checkbox" id="checkAllPage" ${allChecked?"checked":""}><span class="ord-resizer" onpointerdown="ordStartResize(event,'ck')"></span></th>`:""}
+          ${visCols.slice(opsOn?1:0).map(ordThHTML).join("")}<th class="ord-fillcell"></th>
         </tr></thead>
         <tbody>
           ${pageRows.length ? pageRows.map(o=>{
             const cells = buildOrdCells(o, C);
-            return `<tr data-oid="${o.id}"><td><input type="checkbox" class="row-check" data-id="${o.id}" ${BATCH_IDS.has(o.id)?"checked":""}></td>${visCols.slice(1).map(k=>cells[k]||"").join("")}<td class="ord-fillcell"></td></tr>`;}).join("") : (hasActiveFilter()
+            return `<tr data-oid="${o.id}">${opsOn?`<td><input type="checkbox" class="row-check" data-id="${o.id}" ${BATCH_IDS.has(o.id)?"checked":""}></td>`:""}${visCols.slice(opsOn?1:0).map(k=>cells[k]||"").join("")}<td class="ord-fillcell"></td></tr>`;}).join("") : (hasActiveFilter()
             ? `<tr><td colspan="${colCount+1}"><div class="empty"><div class="em-ic">${sysIcon("search","sys-ic-lg")}</div>没有符合条件的工单<button class="btn btn-line btn-sm mt16" onclick="resetOrderFilter()">清空筛选条件</button></div></td></tr>`
             : `<tr><td colspan="${colCount+1}"><div class="empty"><div class="em-ic">${sysIcon("download","sys-ic-lg")}</div>还没有任何工单<button class="btn btn-pri btn-sm mt16" onclick="go('neworder')">去创建第一张工单</button></div></td></tr>`)}
         </tbody>
