@@ -6614,13 +6614,13 @@
       "ruleId": "mwzc9fice73l9",
       "score": 1,
       "excellent": true,
-      "featured": false,
+      "featured": true,
       "note": "日常产出·优秀图片",
       "manual": true,
       "locked": false,
       "adjustments": [],
       "createdAt": "2026-12-05T02:00:00.000Z",
-      "updatedAt": "2026-12-19T21:00:07.786Z"
+      "updatedAt": "2026-12-19T21:00:26.750Z"
     },
     {
       "id": "5r6dy2w",
@@ -7068,15 +7068,25 @@
       "imageUrl": "/uploads/huangjiahao/2026-12/dmv4qrfzk.webp",
       "imageType": "",
       "ruleId": "mwzc9ficcf1x8",
-      "score": 6,
-      "excellent": false,
+      "score": 7,
+      "excellent": true,
       "featured": false,
       "note": "套版修改",
-      "manual": false,
+      "manual": true,
       "locked": false,
-      "adjustments": [],
+      "adjustments": [
+        {
+          "id": "mxuyaptlty3av",
+          "at": "2026-12-19T21:50:19.449Z",
+          "by": "系统管理员",
+          "byId": "mwvwuiurb7zww",
+          "from": 6,
+          "to": 7,
+          "reason": "真实浏览器复核第5轮"
+        }
+      ],
       "createdAt": "2026-12-03T02:00:00.000Z",
-      "updatedAt": "2026-12-19T20:59:48.664Z"
+      "updatedAt": "2026-12-19T21:50:34.134Z"
     },
     {
       "id": "t1ahf73",

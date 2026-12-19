@@ -6686,6 +6686,79 @@
           "url": "/uploads/superadmin/2026-12/mxuvbekxhx9d8.txt"
         }
       ]
+    },
+    {
+      "id": "20261212-TMND-013",
+      "title": "我的测试1",
+      "desc": "",
+      "createdBy": "系统管理员",
+      "createdAt": "2026-12-12T14:48:40.216Z",
+      "requester": "周千宇",
+      "department": "周千宇",
+      "projectGroup": "天猫-古士臣-女用",
+      "designType": "主图",
+      "goodsLevel": "A级",
+      "sheetCount": 1,
+      "sizeSpec": "",
+      "needModeling": false,
+      "durationDays": 1,
+      "expectedDelivery": "2026-12-13T14:48:40.216Z",
+      "priority": "加急-普通货品",
+      "urgentReason": "",
+      "remark": "",
+      "workTable": "情趣",
+      "estimateHours": 8,
+      "estimatedStart": "2026-12-12T14:48:40.216Z",
+      "deadline": "2026-12-13T14:48:40.216Z",
+      "assignee": "李文杰",
+      "collaborators": [],
+      "designer": "李文杰",
+      "renderer": "",
+      "status": "待接单",
+      "version": 1,
+      "suspendedAt": null,
+      "suspendReason": "",
+      "suspendedTotal": 0,
+      "startedAt": null,
+      "completedAt": null,
+      "submittedAt": null,
+      "reviewInfo": null,
+      "acceptInfo": null,
+      "renderReview": null,
+      "designReview": null,
+      "renderDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "designDelivery": {
+        "images": [],
+        "sharePath": ""
+      },
+      "deliveryPath": "",
+      "previewImages": [],
+      "reworkCount": 0,
+      "reworkRecords": [],
+      "changeRequests": [],
+      "subOrders": [],
+      "logs": [
+        {
+          "id": "mxkj5i54ovnrv",
+          "at": "2026-12-12T14:48:40.216Z",
+          "by": "系统管理员",
+          "action": "创建工单",
+          "detail": "提交需求，项目无负责人配置，暂挂平面主管 李文杰"
+        }
+      ],
+      "actualHours": 0,
+      "attachments": [
+        {
+          "id": "mxkj5i4v4xcfj",
+          "name": "图片测试.xls",
+          "size": "8648.0 KB",
+          "type": "application/vnd.ms-excel",
+          "url": "/uploads/superadmin/2026-12/mxkj5i3zb0mxd.xls"
+        }
+      ]
     }
   ],
   "members": [
@@ -8214,11 +8287,67 @@
       "by": "系统管理员",
       "action": "回收站还原",
       "detail": "order t_mxuu4c44goj2d，还原文件 0"
+    },
+    {
+      "id": "mxuy5bb04db3j",
+      "at": "2026-12-19T21:46:07.356Z",
+      "by": "系统管理员",
+      "action": "修改字段设置",
+      "detail": "设计类型 5 项，项目分工 10 项，放假日历 休1 天 / 补班 0 天"
+    },
+    {
+      "id": "mxuy610lau6re",
+      "at": "2026-12-19T21:46:40.677Z",
+      "by": "系统管理员",
+      "action": "修改字段设置",
+      "detail": "设计类型 5 项，项目分工 10 项，放假日历 休0 天 / 补班 0 天"
+    },
+    {
+      "id": "mxuy6hrfke0yw",
+      "at": "2026-12-19T21:47:02.379Z",
+      "by": "系统管理员",
+      "action": "手动备份",
+      "detail": "已创建一份手动备份"
+    },
+    {
+      "id": "mxuy7spa3hr8k",
+      "at": "2026-12-19T21:48:03.214Z",
+      "by": "系统管理员",
+      "action": "回收站还原",
+      "detail": "order t_6f8d8d4f314f4b，还原文件 0"
+    },
+    {
+      "id": "mxuybm1cxa0hs",
+      "at": "2026-12-19T21:51:01.200Z",
+      "by": "系统管理员",
+      "action": "回收站彻底删除",
+      "detail": "t_96226f7163b94a"
+    },
+    {
+      "id": "mxuygz2wkuryb",
+      "at": "2026-12-19T21:55:11.384Z",
+      "by": "系统管理员",
+      "action": "提交问题反馈",
+      "detail": "【测】第5轮测试反馈：验证反馈提交流程，看完可删。"
+    },
+    {
+      "id": "mxuyhgpmjl4vb",
+      "at": "2026-12-19T21:55:34.234Z",
+      "by": "系统管理员",
+      "action": "处理问题反馈",
+      "detail": "mxuygz2w3yl99 → done"
+    },
+    {
+      "id": "mxuyhq8krg20c",
+      "at": "2026-12-19T21:55:46.580Z",
+      "by": "系统管理员",
+      "action": "删除问题反馈",
+      "detail": "mxuygz2w3yl99（系统管理员）"
     }
   ],
   "schemaVersion": 20,
   "autoNo": 17,
-  "rev": 266,
+  "rev": 274,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9212,7 +9341,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T21:14:06.992Z",
+  "updatedAt": "2026-12-19T21:55:46.581Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "测试员",
