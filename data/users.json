@@ -13,14 +13,100 @@
     "isSuper": true,
     "enabled": true,
     "permAdd": {
-      "pages": {},
-      "actions": {},
-      "admin": {}
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
     },
     "permRemove": {
-      "pages": {},
-      "actions": {},
-      "admin": {}
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
     },
     "permScope": {
       "pages": {
@@ -29,19 +115,27 @@
         "neworder": true,
         "analytics": true,
         "team": true,
+        "dispatch": false,
         "logs": true,
         "perms": true,
         "accounts": true,
         "roles": true,
         "notices": true,
-        "datamgr": true
+        "fields": false,
+        "datamgr": true,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
       },
       "actions": {
         "create": true,
         "dispatch": true,
+        "start": false,
         "model": true,
         "assignmodel": true,
-        "finish": true,
+        "submit": false,
         "change": true,
         "reassign": true
       },
@@ -53,12 +147,17 @@
         "roles": true,
         "grant": true,
         "notice": true,
+        "settings": false,
         "data": true,
-        "backup": true
+        "order_ops": false,
+        "backup": true,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
       }
     },
-    "grantedBy": null,
-    "lastLoginAt": "2026-12-19T22:06:37.944Z",
+    "grantedBy": "mwvwuiurb7zww",
+    "lastLoginAt": "2026-12-19T22:49:20.445Z",
     "createdAt": "2026-11-25T13:09:06.399Z"
   },
   {
@@ -376,7 +475,7 @@
     },
     "grantedBy": "mwvwuiurb7zww",
     "createdAt": "2026-11-25T14:07:47.02Z",
-    "lastLoginAt": "2026-12-19T22:04:52.958Z"
+    "lastLoginAt": "2026-12-19T22:43:00.549Z"
   },
   {
     "id": "mww77fwvdgh82",
