@@ -10263,6 +10263,28 @@
       "adjustments": [],
       "createdAt": "2026-12-12T15:10:21.067Z",
       "updatedAt": "2026-12-12T15:10:21.067Z"
+    },
+    {
+      "id": "mxkluwe3mcrcx",
+      "ownerId": "mww77fxmnij0o",
+      "ownerName": "梁启金",
+      "orderId": "20261201-010",
+      "orderNo": "20261201-010",
+      "date": "2026-12-12T16:04:24.315Z",
+      "projectGroup": "天猫-女用-器具",
+      "designType": "主图",
+      "slotIndex": 7,
+      "sheetIndex": 1,
+      "imageUrl": "",
+      "ruleId": "",
+      "score": 0,
+      "excellent": false,
+      "note": "",
+      "manual": false,
+      "locked": false,
+      "adjustments": [],
+      "createdAt": "2026-12-12T16:04:24.315Z",
+      "updatedAt": "2026-12-12T16:04:24.315Z"
     }
   ],
   "attendance": {
