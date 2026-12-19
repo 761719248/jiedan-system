@@ -1,0 +1,9 @@
+# 不纳入版本管理的文件
+# 系统自身的备份内容仓库（与 uploads 内容重复，约 214MB）
+data/backups/_blobs/
+# 临时 / 无关文件
+*.log
+node_modules/
+Thumbs.db
+desktop.ini
+~$*

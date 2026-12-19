@@ -1,0 +1,612 @@
+{
+  "items": [
+    {
+      "id": "t_b7ab306db8454b",
+      "kind": "order",
+      "label": "我的测试2（设计中）",
+      "deletedAt": "2026-12-13T16:07:54.882133Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "order": {
+          "id": "20261213-TMND-016",
+          "title": "我的测试2",
+          "desc": "",
+          "createdBy": "王运营",
+          "createdAt": "2026-12-13T05:15:03.626Z",
+          "requester": "王运营",
+          "department": "王运营",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "主图",
+          "goodsLevel": "A级",
+          "sheetCount": 1,
+          "sizeSpec": "",
+          "needModeling": false,
+          "durationDays": 1,
+          "expectedDelivery": "2026-12-14T05:15:03.626Z",
+          "priority": "普通货品",
+          "urgentReason": "",
+          "remark": "",
+          "workTable": "情趣",
+          "estimateHours": 8,
+          "estimatedStart": "2026-12-13T05:15:03.626Z",
+          "deadline": "2026-12-14T05:15:03.626Z",
+          "assignee": "周梓端",
+          "collaborators": [],
+          "designer": "周梓端",
+          "renderer": "",
+          "status": "设计中",
+          "version": 1,
+          "suspendedAt": null,
+          "suspendReason": "",
+          "suspendedTotal": 0,
+          "startedAt": "2026-12-13T05:16:23.941Z",
+          "completedAt": null,
+          "submittedAt": null,
+          "reviewInfo": null,
+          "acceptInfo": null,
+          "renderReview": null,
+          "designReview": null,
+          "renderDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "designDelivery": {
+            "images": [
+              "/uploads/zhouziduan/2026-12/mxle5p6yx6aww.png",
+              "/uploads/zhouziduan/2026-12/mxle5t5vvnodd.png",
+              "/uploads/zhouziduan/2026-12/mxle5zmfbjjgj.png"
+            ],
+            "sharePath": "C:\\Users\\Administrator\\Deskt"
+          },
+          "deliveryPath": "",
+          "previewImages": [],
+          "reworkCount": 0,
+          "reworkRecords": [],
+          "changeRequests": [],
+          "subOrders": [],
+          "logs": [
+            {
+              "id": "mxle3osroa81c",
+              "at": "2026-12-13T05:15:03.627Z",
+              "by": "王运营",
+              "action": "创建工单",
+              "detail": "提交需求，按项目分工自动派给 周梓端（天猫-女用-跳蛋 负责人），等待本人确认开始"
+            },
+            {
+              "id": "mxle3osr2tewg",
+              "at": "2026-12-13T05:15:03.627Z",
+              "by": "王运营",
+              "action": "自动派单",
+              "detail": "项目「天猫-女用-跳蛋」分工负责人 周梓端，系统自动派单并进入待设计"
+            },
+            {
+              "id": "mxle5erp59wgm",
+              "at": "2026-12-13T05:16:23.941Z",
+              "by": "周梓端",
+              "action": "确认开始设计",
+              "detail": "进入设计中"
+            },
+            {
+              "id": "mxle5p71h5vyq",
+              "at": "2026-12-13T05:16:37.453Z",
+              "by": "周梓端",
+              "action": "更新平面交付物",
+              "detail": "图片 1 张"
+            },
+            {
+              "id": "mxle5t5y15s7s",
+              "at": "2026-12-13T05:16:42.598Z",
+              "by": "周梓端",
+              "action": "更新平面交付物",
+              "detail": "图片 2 张"
+            },
+            {
+              "id": "mxle5zmikgznn",
+              "at": "2026-12-13T05:16:50.970Z",
+              "by": "周梓端",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张"
+            },
+            {
+              "id": "mxle6bxlg2vsp",
+              "at": "2026-12-13T05:17:06.921Z",
+              "by": "周梓端",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张，地址 C:\\Users\\Administrator\\Desktop\\未命名-2026-1-1796452006440.png"
+            },
+            {
+              "id": "mxlfd0loup450",
+              "at": "2026-12-13T05:50:18.444Z",
+              "by": "系统管理员",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张，地址 C:\\Use"
+            },
+            {
+              "id": "mxlfd27yote6h",
+              "at": "2026-12-13T05:50:20.542Z",
+              "by": "系统管理员",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张，地址 C:\\Users\\Administrator\\Desktop\\未命名-2026-1-1796452006440.png"
+            },
+            {
+              "id": "mxlg8y0l5ohz6",
+              "at": "2026-12-13T06:15:08.085Z",
+              "by": "系统管理员",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张，地址 C:\\Users\\Administrator\\Desktop\\"
+            },
+            {
+              "id": "mxlg955au3qks",
+              "at": "2026-12-13T06:15:17.326Z",
+              "by": "系统管理员",
+              "action": "更新平面交付物",
+              "detail": "图片 3 张，地址 C:\\Users\\Administrator\\Deskt"
+            }
+          ],
+          "actualHours": 0,
+          "attachments": [
+            {
+              "id": "mxle3osm2ys4g",
+              "name": "图片测试.xls",
+              "size": "8648.0 KB",
+              "type": "application/vnd.ms-excel",
+              "url": "/uploads/yunying/2026-12/mxle3oqlicwlv.xls"
+            }
+          ]
+        }
+      },
+      "files": []
+    },
+    {
+      "id": "t_6417a3262c8546",
+      "kind": "order",
+      "label": "设计部排单指南 - 副本（待设计）",
+      "deletedAt": "2026-12-13T16:07:54.882133Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "order": {
+          "id": "20261213-TMND-015",
+          "title": "设计部排单指南 - 副本",
+          "desc": "",
+          "createdBy": "王运营",
+          "createdAt": "2026-12-12T16:34:19.291Z",
+          "requester": "王运营",
+          "department": "王运营",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "主图",
+          "goodsLevel": "A级",
+          "sheetCount": 1,
+          "sizeSpec": "",
+          "needModeling": false,
+          "durationDays": 1,
+          "expectedDelivery": "2026-12-13T16:34:19.291Z",
+          "priority": "普通货品",
+          "urgentReason": "",
+          "remark": "",
+          "workTable": "计生",
+          "estimateHours": 8,
+          "estimatedStart": "2026-12-12T16:34:19.291Z",
+          "deadline": "2026-12-13T16:34:19.291Z",
+          "assignee": "周梓端",
+          "collaborators": [],
+          "designer": "周梓端",
+          "renderer": "",
+          "status": "待设计",
+          "version": 1,
+          "suspendedAt": null,
+          "suspendReason": "",
+          "suspendedTotal": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "submittedAt": null,
+          "reviewInfo": null,
+          "acceptInfo": null,
+          "renderReview": null,
+          "designReview": null,
+          "renderDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "designDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "deliveryPath": "",
+          "previewImages": [],
+          "reworkCount": 0,
+          "reworkRecords": [],
+          "changeRequests": [],
+          "subOrders": [],
+          "logs": [
+            {
+              "id": "mxkmxdejhmgob",
+              "at": "2026-12-12T16:34:19.291Z",
+              "by": "王运营",
+              "action": "创建工单",
+              "detail": "提交需求，按项目分工自动派给 周梓端（天猫-女用-跳蛋 负责人），等待本人确认开始"
+            },
+            {
+              "id": "mxkmxdej6xr3p",
+              "at": "2026-12-12T16:34:19.291Z",
+              "by": "王运营",
+              "action": "自动派单",
+              "detail": "项目「天猫-女用-跳蛋」分工负责人 周梓端，系统自动派单并进入待设计"
+            }
+          ],
+          "actualHours": 0,
+          "attachments": [
+            {
+              "id": "mxkmxdeg3zb5m",
+              "name": "设计部排单指南 - 副本.docx",
+              "size": "122.1 KB",
+              "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "url": "/uploads/yunying/2026-12/mxkmxdebgupj5.docx"
+            }
+          ]
+        }
+      },
+      "files": []
+    },
+    {
+      "id": "t_96226f7163b94a",
+      "kind": "order",
+      "label": "图片测试（待渲染）",
+      "deletedAt": "2026-12-13T16:07:54.882133Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "order": {
+          "id": "20261213-TMND-014",
+          "title": "图片测试",
+          "desc": "",
+          "createdBy": "王运营",
+          "createdAt": "2026-12-12T16:32:29.487Z",
+          "requester": "王运营",
+          "department": "王运营",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "主图",
+          "goodsLevel": "A级",
+          "sheetCount": 1,
+          "sizeSpec": "",
+          "needModeling": true,
+          "durationDays": 1,
+          "expectedDelivery": "2026-12-13T16:32:29.487Z",
+          "priority": "普通货品",
+          "urgentReason": "",
+          "remark": "",
+          "workTable": "计生",
+          "estimateHours": 8,
+          "estimatedStart": "2026-12-12T16:32:29.487Z",
+          "deadline": "2026-12-13T16:32:29.487Z",
+          "assignee": "吴杨烈",
+          "collaborators": [],
+          "designer": "周梓端",
+          "renderer": "吴杨烈",
+          "status": "待渲染",
+          "version": 1,
+          "suspendedAt": null,
+          "suspendReason": "",
+          "suspendedTotal": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "submittedAt": null,
+          "reviewInfo": null,
+          "acceptInfo": null,
+          "renderReview": null,
+          "designReview": null,
+          "renderDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "designDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "deliveryPath": "",
+          "previewImages": [],
+          "reworkCount": 0,
+          "reworkRecords": [],
+          "changeRequests": [],
+          "subOrders": [],
+          "logs": [
+            {
+              "id": "mxkmv0offpx7b",
+              "at": "2026-12-12T16:32:29.487Z",
+              "by": "王运营",
+              "action": "创建工单",
+              "detail": "提交需求，按项目分工自动派给 周梓端（天猫-女用-跳蛋 负责人），等待本人确认开始"
+            },
+            {
+              "id": "mxkmv0ofkmd6t",
+              "at": "2026-12-12T16:32:29.487Z",
+              "by": "王运营",
+              "action": "自动派单",
+              "detail": "项目「天猫-女用-跳蛋」分工负责人 周梓端，系统自动派单并进入待设计"
+            },
+            {
+              "id": "mxkmyd6x57ifa",
+              "at": "2026-12-12T16:35:05.673Z",
+              "by": "周梓端",
+              "action": "需要建模",
+              "detail": "渲染编号 1+2；按项目自动派给建模负责人 吴杨烈，等待开始"
+            }
+          ],
+          "actualHours": 0,
+          "attachments": [
+            {
+              "id": "mxkmv0o7dwms7",
+              "name": "图片测试.xls",
+              "size": "8648.0 KB",
+              "type": "application/vnd.ms-excel",
+              "url": "/uploads/yunying/2026-12/mxkmv0nclr69r.xls"
+            }
+          ],
+          "renderNo": "1+2",
+          "modelRequestedAt": "2026-12-12T16:35:05.673Z",
+          "modelRequestedBy": "周梓端"
+        }
+      },
+      "files": []
+    },
+    {
+      "id": "t_6f8d8d4f314f4b",
+      "kind": "order",
+      "label": "我的测试1（待接单）",
+      "deletedAt": "2026-12-13T16:07:54.882133Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "order": {
+          "id": "20261212-TMND-013",
+          "title": "我的测试1",
+          "desc": "",
+          "createdBy": "系统管理员",
+          "createdAt": "2026-12-12T14:48:40.216Z",
+          "requester": "周千宇",
+          "department": "周千宇",
+          "projectGroup": "天猫-古士臣-女用",
+          "designType": "主图",
+          "goodsLevel": "A级",
+          "sheetCount": 1,
+          "sizeSpec": "",
+          "needModeling": false,
+          "durationDays": 1,
+          "expectedDelivery": "2026-12-13T14:48:40.216Z",
+          "priority": "加急-普通货品",
+          "urgentReason": "",
+          "remark": "",
+          "workTable": "情趣",
+          "estimateHours": 8,
+          "estimatedStart": "2026-12-12T14:48:40.216Z",
+          "deadline": "2026-12-13T14:48:40.216Z",
+          "assignee": "李文杰",
+          "collaborators": [],
+          "designer": "李文杰",
+          "renderer": "",
+          "status": "待接单",
+          "version": 1,
+          "suspendedAt": null,
+          "suspendReason": "",
+          "suspendedTotal": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "submittedAt": null,
+          "reviewInfo": null,
+          "acceptInfo": null,
+          "renderReview": null,
+          "designReview": null,
+          "renderDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "designDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "deliveryPath": "",
+          "previewImages": [],
+          "reworkCount": 0,
+          "reworkRecords": [],
+          "changeRequests": [],
+          "subOrders": [],
+          "logs": [
+            {
+              "id": "mxkj5i54ovnrv",
+              "at": "2026-12-12T14:48:40.216Z",
+              "by": "系统管理员",
+              "action": "创建工单",
+              "detail": "提交需求，项目无负责人配置，暂挂平面主管 李文杰"
+            }
+          ],
+          "actualHours": 0,
+          "attachments": [
+            {
+              "id": "mxkj5i4v4xcfj",
+              "name": "图片测试.xls",
+              "size": "8648.0 KB",
+              "type": "application/vnd.ms-excel",
+              "url": "/uploads/superadmin/2026-12/mxkj5i3zb0mxd.xls"
+            }
+          ]
+        }
+      },
+      "files": []
+    },
+    {
+      "id": "t_mxk576y46mcyr",
+      "kind": "delivery_image",
+      "label": "产品辅图设计 · 平面图（多处共用，仅记录引用）",
+      "deletedAt": "2026-12-12T08:18:04.396Z",
+      "deletedBy": "杨宗迪",
+      "keepDays": 30,
+      "payload": {
+        "orderId": "20261208-050",
+        "field": "designDelivery",
+        "imageUrl": "/uploads/yangzongdi/2026-12/dmy76hdue.png",
+        "shared": true
+      },
+      "files": []
+    },
+    {
+      "id": "t_mxk526moqlc4g",
+      "kind": "work_item",
+      "label": "SKU（2026-12-02）",
+      "deletedAt": "2026-12-12T08:14:10.704Z",
+      "deletedBy": "周梓端",
+      "keepDays": 30,
+      "payload": {
+        "item": {
+          "id": "mc00bvb",
+          "ownerId": "mww77fw5ajg4z",
+          "ownerName": "周梓端",
+          "orderId": "20261201-017",
+          "orderNo": "20261201-017",
+          "date": "2026-12-02",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "SKU",
+          "slotIndex": 4,
+          "sheetIndex": 5,
+          "imageUrl": "/uploads/zhouziduan/2026-12/dmkv6qwnf.jpg",
+          "imageType": "",
+          "ruleId": "mwzc9ficeo3k9",
+          "score": 14,
+          "excellent": false,
+          "featured": false,
+          "note": "",
+          "manual": false,
+          "locked": false,
+          "adjustments": [],
+          "createdAt": "2026-12-02T08:00:00.000Z",
+          "updatedAt": "2026-12-02T08:00:00.000Z"
+        }
+      },
+      "files": []
+    },
+    {
+      "id": "t_mxk523oilbmif",
+      "kind": "work_item",
+      "label": "SKU（2026-12-02）",
+      "deletedAt": "2026-12-12T08:14:06.882Z",
+      "deletedBy": "周梓端",
+      "keepDays": 30,
+      "payload": {
+        "item": {
+          "id": "k76yj39",
+          "ownerId": "mww77fw5ajg4z",
+          "ownerName": "周梓端",
+          "orderId": "20261201-017",
+          "orderNo": "20261201-017",
+          "date": "2026-12-02",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "SKU",
+          "slotIndex": 7,
+          "sheetIndex": 8,
+          "imageUrl": "/uploads/zhouziduan/2026-12/mxk522vg88y78.png",
+          "imageType": "",
+          "ruleId": "mwzc9ficeo3k9",
+          "score": 14,
+          "excellent": false,
+          "featured": false,
+          "note": "",
+          "manual": false,
+          "locked": false,
+          "adjustments": [],
+          "createdAt": "2026-12-02T08:00:00.000Z",
+          "updatedAt": "2026-12-12T08:14:05.842Z"
+        }
+      },
+      "files": [
+        {
+          "rel": "zhouziduan\\2026-12\\mxk522vg88y78.png",
+          "size": 447135,
+          "url": "/uploads/zhouziduan/2026-12/mxk522vg88y78.png"
+        }
+      ]
+    },
+    {
+      "id": "t_mxk522vj9p6xv",
+      "kind": "work_image",
+      "label": "工作记录图片（2026-12-02）（多处共用，仅记录引用）",
+      "deletedAt": "2026-12-12T08:14:05.839Z",
+      "deletedBy": "周梓端",
+      "keepDays": 30,
+      "payload": {
+        "itemId": "k76yj39",
+        "imageUrl": "/uploads/zhouziduan/2026-12/dmkv6qwnf.jpg",
+        "shared": true
+      },
+      "files": []
+    },
+    {
+      "id": "t_mxk51z7qbh4qr",
+      "kind": "work_image",
+      "label": "工作记录图片（2026-12-02）（多处共用，仅记录引用）",
+      "deletedAt": "2026-12-12T08:14:01.094Z",
+      "deletedBy": "周梓端",
+      "keepDays": 30,
+      "payload": {
+        "itemId": "d1lip7v",
+        "imageUrl": "/uploads/zhouziduan/2026-12/dmkv6qwnf.jpg",
+        "shared": true
+      },
+      "files": []
+    },
+    {
+      "id": "t_mxk4kebuveqdv",
+      "kind": "work_item",
+      "label": "SKU（2026-12-02）",
+      "deletedAt": "2026-12-12T08:00:20.874Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "item": {
+          "id": "jidedli",
+          "ownerId": "mww77fw5ajg4z",
+          "ownerName": "周梓端",
+          "orderId": "20261201-017",
+          "orderNo": "20261201-017",
+          "date": "2026-12-02",
+          "projectGroup": "天猫-女用-跳蛋",
+          "designType": "SKU",
+          "slotIndex": 10,
+          "sheetIndex": 11,
+          "imageUrl": "/uploads/zhouziduan/2026-12/dmkv6qwnf.jpg",
+          "imageType": "",
+          "ruleId": "mwzc9ficeo3k9",
+          "score": 14,
+          "excellent": false,
+          "featured": false,
+          "note": "",
+          "manual": false,
+          "locked": false,
+          "adjustments": [],
+          "createdAt": "2026-12-02T08:00:00.000Z",
+          "updatedAt": "2026-12-02T08:00:00.000Z"
+        }
+      },
+      "files": [
+        {
+          "rel": "zhouziduan\\2026-12\\dmkv6qwnf.jpg",
+          "size": 149969
+        }
+      ]
+    },
+    {
+      "id": "t_mxk4j8bmrfurc",
+      "kind": "delivery_image",
+      "label": "产品辅图设计 · 平面图（多处共用，仅记录引用）",
+      "deletedAt": "2026-12-12T07:59:26.434Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "orderId": "20261208-050",
+        "field": "designDelivery",
+        "imageUrl": "/uploads/yangzongdi/2026-12/dmbcrabvp.webp",
+        "shared": true
+      },
+      "files": []
+    }
+  ]
+}
