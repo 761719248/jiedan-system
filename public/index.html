@@ -257,6 +257,12 @@ td.ord-thumbcell.sel{box-shadow:inset 0 0 0 1px var(--pri)}
 .orders-layout .flex.jcsb{margin-bottom:2px}
 .orders-layout .filters{margin-bottom:0;padding:0 2px;gap:5px}
 .orders-layout .filters input{height:24px !important;padding:2px 8px}
+.orders-layout .filters{flex-wrap:wrap}
+.sf-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:12px;color:var(--sub);cursor:pointer;line-height:1.4}
+.sf-chip:hover{border-color:#c9d2e2;color:var(--ink)}
+.sf-chip.on-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.sf-chip.on-warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:700}
+.sf-chip.on-dan{background:var(--dan-bg);border-color:var(--dan);color:var(--dan);font-weight:700}
 .orders-layout .card{flex:1;min-height:0;margin-bottom:0}
 #ordBox{height:100%;max-height:none}
 .orders-layout .pager{margin-top:auto;flex:0 0 auto;padding-bottom:12px}
@@ -3076,9 +3082,9 @@ function hasActiveColFilter(){
 }
 function hasActiveFilter(){
   const f=ORDER_FILTER;
-  return !!(f.q||f.status||f.priority||f.time||f.type||f.assignee||f.requester||f.cf||f.ct||f.df||f.dt||hasActiveColFilter()||ORD_JUMP_SELF||ORD_PRODUCING_ONLY||ORD_JUMP);
+  return !!(f.q||f.status||f.priority||f.time||f.type||f.assignee||f.requester||f.cf||f.ct||f.df||f.dt||hasActiveColFilter()||ORD_JUMP_SELF||ORD_PRODUCING_ONLY||ORD_JUMP||ORD_DUE.length);
 }
-function orderFilteredList(){
+function orderFilteredList(skipDue){
   let list = allOrders().slice();
   list = list.filter(o=>workTableOf(o)===currentWorkTable);
   list = list.filter(o=>{
@@ -3101,6 +3107,7 @@ function orderFilteredList(){
   if(ORDER_FILTER.status) list = list.filter(o=>stageOf(o)===ORDER_FILTER.status || o.status===ORDER_FILTER.status);
   if(ORDER_FILTER.priority) list = list.filter(o=>o.priority===ORDER_FILTER.priority);
   if(ORDER_FILTER.time) list = list.filter(o=>workOrderStatus(o)===ORDER_FILTER.time);
+  if(!skipDue && ORD_DUE.length) list = list.filter(o=>ORD_DUE.includes(workOrderStatus(o)));
   if(ORDER_FILTER.type) list = list.filter(o=>o.designType===ORDER_FILTER.type);
   if(ORDER_FILTER.assignee) list = list.filter(o=>(ORDER_FILTER.assignee==="__none__" ? !o.assignee : o.assignee===ORDER_FILTER.assignee));
   if(ORDER_FILTER.requester) list = list.filter(o=>(o.requester||o.createdBy||"")===ORDER_FILTER.requester);
@@ -3280,6 +3287,7 @@ function viewOrders(){
   const cur = ORDER_FILTER.page;
   const pageRows = list.slice((cur-1)*PAGE_SIZE, cur*PAGE_SIZE);
   const allChecked = pageRows.length>0 && pageRows.every(o=>BATCH_IDS.has(o.id));
+  const _dueC = dueCountsOf(orderFilteredList(true));
   const anyModel = pageRows.some(ordModelReached);
   const visCols = ["ck"];
   ORD_COL_REG.forEach(([k,,def,cond])=>{
@@ -3310,6 +3318,12 @@ function viewOrders(){
       <input type="date" id="fDF" value="${esc(ORDER_FILTER.df)}" style="width:132px;height:26px;font-size:12px">
       <span class="tsub" style="font-size:12px">至</span>
       <input type="date" id="fDT" value="${esc(ORDER_FILTER.dt)}" style="width:132px;height:26px;font-size:12px">
+      <span class="tsub fw6" style="margin-left:10px;font-size:12px">工期状态</span>
+      <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <button class="sf-chip${ORD_DUE.includes("正常")?" on-ok":""}" onclick="toggleDueFilter('正常')">正常 ${_dueC["正常"]}</button>
+        <button class="sf-chip${ORD_DUE.includes("预警")?" on-warn":""}" onclick="toggleDueFilter('预警')">预警 ${_dueC["预警"]}</button>
+        <button class="sf-chip${ORD_DUE.includes("超时")?" on-dan":""}" onclick="toggleDueFilter('超时')">超时 ${_dueC["超时"]}</button>
+      </span>
       ${ORD_JUMP_SELF?`<button class="btn btn-line btn-sm" style="margin-left:8px;height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">只看本人 ✕</button>`:""}
       ${ORD_PRODUCING_ONLY?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">仅制作中 ✕</button>`:""}
       ${ORD_JUMP&&ORD_JUMP.label?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="工作台卡片带入的一次性筛选，点击解除">${esc(ORD_JUMP.label)} ✕</button>`:""}
@@ -3340,9 +3354,13 @@ function viewOrders(){
   `;
 }
 
+let ORD_DUE = [];
+function toggleDueFilter(t){ const i=ORD_DUE.indexOf(t); if(i>=0) ORD_DUE.splice(i,1); else ORD_DUE.push(t); ORDER_FILTER.page=1; render(); }
+function dueCountsOf(base){ const cc={"正常":0,"预警":0,"超时":0}; (base||[]).forEach(o=>{ const t=workOrderStatus(o); if(t) cc[t]++; }); return cc; }
 function resetOrderFilter(){
   ORDER_FILTER = { status:"", q:"", priority:"", time:"", type:"", assignee:"", requester:"", cf:"", ct:"", df:"", dt:"", colf:{}, page:1 };
   ORD_JUMP_SELF = ""; ORD_PRODUCING_ONLY = false;
+  ORD_DUE = [];
   BATCH_IDS.clear();
   render();
 }
