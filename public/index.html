@@ -1910,7 +1910,7 @@ function goOrdersByView(v){
 let FORM_DIRTY = false;
 function markFormDirty(){ FORM_DIRTY = true; }
 function clearFormDirty(){ FORM_DIRTY = false; }
-let ORDER_SORT = { key:"__due", dir:"asc" }; // 默认按紧急度排序：超时在前，其次预警、正常
+let ORDER_SORT = { key:"createdAt", dir:"desc" };
 const PAGE_SIZE_KEY = "orderPageSizeV1";
 let PAGE_SIZE = 0;
 try{ PAGE_SIZE = Number(localStorage.getItem(PAGE_SIZE_KEY)) || 20; }catch{ PAGE_SIZE = 20; }
@@ -3074,10 +3074,9 @@ function peopleBar(o){
     + item("ppl-d","🎨","设计",p.designer)
     + (o.needModeling ? item("ppl-r","🧊","渲染",p.renderer) : "");
 }
-// 紧急度排名：超时(0) > 预警(1) > 正常(2) > 无期限(3)，用于默认「紧急优先」排序
+// 紧急度排名：超时(0) > 预警(1) > 正常(2) > 无期限(3)，勾选工期状态筛选时把紧急单排前面
 function dueRank(o){ const t=workOrderStatus(o); return t==="超时"?0:t==="预警"?1:t==="正常"?2:3; }
 const ORDER_SORT_DEFS = {
-  __due: o=>dueRank(o),
   createdAt: o=>new Date(o.createdAt).getTime(),
   completedAt: o=>{ const t=o.completedAt||o.submittedAt||o.createdAt; return t?new Date(t).getTime():0; },
   expectedDelivery: o=>new Date(o.expectedDelivery||o.deadline).getTime(),
@@ -3138,9 +3137,14 @@ function orderFilteredList(skipDue){
     if((ORD_CF_SPEC[k]||{}).type === "text"){ const q = vals[0].toLowerCase(); list = list.filter(o=>String(get(o)).toLowerCase().includes(q)); }
     else list = list.filter(o=>vals.includes(String(get(o))));
   }
-  const sf = ORDER_SORT_DEFS[ORDER_SORT.key] || ORDER_SORT_DEFS.createdAt;
-  const mul = ORDER_SORT.dir==="asc" ? 1 : -1;
-  list.sort((a,b)=>{ const d=sf(a)-sf(b); return d ? d*mul : (new Date(b.createdAt)-new Date(a.createdAt)); });
+  if(ORD_DUE.length){
+    // 勾选了工期状态筛选：紧急的排前面（超时>预警>正常），同类按下单时间倒序
+    list.sort((a,b)=>{ const d=dueRank(a)-dueRank(b); return d ? d : (new Date(b.createdAt)-new Date(a.createdAt)); });
+  }else{
+    const sf = ORDER_SORT_DEFS[ORDER_SORT.key] || ORDER_SORT_DEFS.createdAt;
+    const mul = ORDER_SORT.dir==="asc" ? 1 : -1;
+    list.sort((a,b)=>{ const d=sf(a)-sf(b); return d ? d*mul : (new Date(b.createdAt)-new Date(a.createdAt)); });
+  }
   return list;
 }
 function sortTh(key,label){
@@ -3333,7 +3337,6 @@ function viewOrders(){
         <button class="sf-chip c-warn${ORD_DUE.includes("预警")?" on":""}" onclick="toggleDueFilter('预警')">预警 ${_dueC["预警"]}</button>
         <button class="sf-chip c-dan${ORD_DUE.includes("超时")?" on":""}" onclick="toggleDueFilter('超时')">超时 ${_dueC["超时"]}</button>
       </span>
-      ${ORDER_SORT.key!=="__due"?`<button class="btn btn-line btn-sm" style="height:26px;margin-left:4px" onclick="resetDueSort()" title="恢复默认排序：超时在前，其次预警、正常">↩ 紧急优先</button>`:""}
       ${ORD_JUMP_SELF?`<button class="btn btn-line btn-sm" style="margin-left:8px;height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">只看本人 ✕</button>`:""}
       ${ORD_PRODUCING_ONLY?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="看板卡片带入的一次性筛选，点击解除">仅制作中 ✕</button>`:""}
       ${ORD_JUMP&&ORD_JUMP.label?`<button class="btn btn-line btn-sm" style="height:26px;color:var(--pri);border-color:var(--pri)" onclick="clearOrdJump()" title="工作台卡片带入的一次性筛选，点击解除">${esc(ORD_JUMP.label)} ✕</button>`:""}
@@ -3366,7 +3369,6 @@ function viewOrders(){
 
 let ORD_DUE = [];
 function toggleDueFilter(t){ const i=ORD_DUE.indexOf(t); if(i>=0) ORD_DUE.splice(i,1); else ORD_DUE.push(t); ORDER_FILTER.page=1; render(); }
-function resetDueSort(){ ORDER_SORT={key:"__due",dir:"asc"}; ORDER_FILTER.page=1; render(); }
 function dueCountsOf(base){ const cc={"正常":0,"预警":0,"超时":0}; (base||[]).forEach(o=>{ const t=workOrderStatus(o); if(t) cc[t]++; }); return cc; }
 function resetOrderFilter(){
   ORDER_FILTER = { status:"", q:"", priority:"", time:"", type:"", assignee:"", requester:"", cf:"", ct:"", df:"", dt:"", colf:{}, page:1 };
