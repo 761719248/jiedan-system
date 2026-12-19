@@ -3321,10 +3321,10 @@ function viewOrders(){
     <div class="orders-layout">
     <div class="flex jcsb aic mb16">
       <h2 style="font-size:20px">工单中心</h2>
-      <div class="wt-tabs" style="margin-left:auto;gap:12px">
+      <div class="wt-tabs" style="margin-left:32px;gap:12px">
         ${WORK_TABLES.map(t=>`<button class="wt-tab${currentWorkTable===t?" active":""}" onclick="switchWorkTable('${t}')">${t}工作表</button>`).join("")}
       </div>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;gap:8px;margin-left:auto">
         <button class="btn btn-line" onclick="openOrderSettingsModal()" title="工单中心设置">${sysIcon("settings")}</button>
         <button class="btn btn-pri" onclick="go('neworder')">${sysIcon("order-new")} 新建工单</button>
       </div>
