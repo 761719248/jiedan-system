@@ -6630,9 +6630,9 @@
       "estimateHours": 8,
       "estimatedStart": "2026-12-19T20:26:52.692Z",
       "deadline": "2026-12-20T20:26:52.692Z",
-      "assignee": "周梓端",
+      "assignee": "梁紫兰",
       "collaborators": [],
-      "designer": "周梓端",
+      "designer": "梁紫兰",
       "renderer": "",
       "status": "待设计",
       "version": 1,
@@ -6674,6 +6674,20 @@
           "by": "系统管理员",
           "action": "派给平面组员",
           "detail": "分配给 周梓端，等待本人确认开始"
+        },
+        {
+          "id": "mxv28ccl9h5dn",
+          "at": "2026-12-19T23:40:27.141Z",
+          "by": "系统管理员",
+          "action": "重新分配",
+          "detail": "周梓端 → 梁紫兰：【测】第7轮改派测试-交接说明，等待新人确认开始"
+        },
+        {
+          "id": "mxv28xcgnojwe",
+          "at": "2026-12-19T23:40:54.352Z",
+          "by": "系统管理员",
+          "action": "重新分配",
+          "detail": "梁紫兰 → 梁紫兰：【测】第7轮改派测试-交接说明，等待新人确认开始"
         }
       ],
       "actualHours": 0,
@@ -6710,11 +6724,11 @@
       "estimateHours": 8,
       "estimatedStart": "2026-12-12T14:48:40.216Z",
       "deadline": "2026-12-13T14:48:40.216Z",
-      "assignee": "李文杰",
+      "assignee": "苏盼盼",
       "collaborators": [],
-      "designer": "李文杰",
+      "designer": "苏盼盼",
       "renderer": "",
-      "status": "待接单",
+      "status": "待设计",
       "version": 1,
       "suspendedAt": null,
       "suspendReason": "",
@@ -6747,6 +6761,13 @@
           "by": "系统管理员",
           "action": "创建工单",
           "detail": "提交需求，项目无负责人配置，暂挂平面主管 李文杰"
+        },
+        {
+          "id": "mxv26u1z4fer1",
+          "at": "2026-12-19T23:39:16.775Z",
+          "by": "系统管理员",
+          "action": "派给平面组员",
+          "detail": "分配给 苏盼盼，等待本人确认开始"
         }
       ],
       "actualHours": 0,
@@ -8343,11 +8364,25 @@
       "by": "系统管理员",
       "action": "删除问题反馈",
       "detail": "mxuygz2w3yl99（系统管理员）"
+    },
+    {
+      "id": "mxv05zsoqura0",
+      "at": "2026-12-19T22:42:38.328Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「系统管理员」权限已更新"
+    },
+    {
+      "id": "mxv0b0yoif7s8",
+      "at": "2026-12-19T22:46:33.120Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「系统管理员」权限已更新"
     }
   ],
   "schemaVersion": 20,
   "autoNo": 17,
-  "rev": 274,
+  "rev": 277,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9341,7 +9376,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T21:55:46.581Z",
+  "updatedAt": "2026-12-19T23:40:54.352Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "测试员",
