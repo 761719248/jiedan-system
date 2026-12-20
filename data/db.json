@@ -8469,11 +8469,32 @@
       "by": "系统管理员",
       "action": "批量删除工单",
       "detail": "删除 1 张（20261220-TMND-019），已移入回收站"
+    },
+    {
+      "id": "mxv6b5ufboy61",
+      "at": "2026-12-20T01:34:37.143Z",
+      "by": "系统管理员",
+      "action": "回收站彻底删除",
+      "detail": "t_mxv6arafvcr43"
+    },
+    {
+      "id": "mxv6ecenb3qoc",
+      "at": "2026-12-20T01:37:05.615Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「周梓端」权限已更新"
+    },
+    {
+      "id": "mxv6eksc2x3vg",
+      "at": "2026-12-20T01:37:16.476Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「周梓端」权限已更新"
     }
   ],
   "schemaVersion": 20,
   "autoNo": 20,
-  "rev": 301,
+  "rev": 321,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9467,7 +9488,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-20T01:34:18.280Z",
+  "updatedAt": "2026-12-20T02:19:44.295Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "系统管理员",
