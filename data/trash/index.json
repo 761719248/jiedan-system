@@ -1,6 +1,89 @@
 {
   "items": [
     {
+      "id": "t_mxvamo3baw9bf",
+      "kind": "order",
+      "label": "自动化测试-计生排单验证2（待设计）",
+      "deletedAt": "2026-12-20T03:35:32.471Z",
+      "deletedBy": "系统管理员",
+      "keepDays": 30,
+      "payload": {
+        "order": {
+          "id": "20261220-TMND-021",
+          "title": "自动化测试-计生排单验证2",
+          "desc": "Playwright 自动测试用，可删",
+          "createdBy": "系统管理员",
+          "createdAt": "2026-12-20T03:35:28.350Z",
+          "requester": "系统管理员",
+          "department": "系统管理员",
+          "projectGroup": "天猫旗舰店",
+          "designType": "主图",
+          "goodsLevel": "A级",
+          "sheetCount": 1,
+          "sizeSpec": "800x800",
+          "needModeling": false,
+          "durationDays": 1,
+          "expectedDelivery": "2026-12-21T03:35:28.350Z",
+          "priority": "普通货品",
+          "urgentReason": "",
+          "remark": "",
+          "workTable": "计生",
+          "estimateHours": 8,
+          "estimatedStart": "2026-12-20T03:35:28.350Z",
+          "deadline": "2026-12-21T03:35:28.350Z",
+          "assignee": "周梓端",
+          "collaborators": [],
+          "designer": "周梓端",
+          "renderer": "",
+          "status": "待设计",
+          "version": 1,
+          "suspendedAt": null,
+          "suspendReason": "",
+          "suspendedTotal": 0,
+          "startedAt": null,
+          "completedAt": null,
+          "submittedAt": null,
+          "reviewInfo": null,
+          "acceptInfo": null,
+          "renderReview": null,
+          "designReview": null,
+          "renderDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "designDelivery": {
+            "images": [],
+            "sharePath": ""
+          },
+          "deliveryPath": "",
+          "previewImages": [],
+          "reworkCount": 0,
+          "reworkRecords": [],
+          "changeRequests": [],
+          "subOrders": [],
+          "logs": [
+            {
+              "id": "mxvamkwubv99o",
+              "at": "2026-12-20T03:35:28.350Z",
+              "by": "系统管理员",
+              "action": "创建工单",
+              "detail": "提交需求并直接指派给 周梓端，等待本人确认开始"
+            },
+            {
+              "id": "mxvamkwu6q2io",
+              "at": "2026-12-20T03:35:28.350Z",
+              "by": "系统管理员",
+              "action": "指派",
+              "detail": "分配给 周梓端"
+            }
+          ],
+          "actualHours": 0,
+          "attachments": []
+        }
+      },
+      "files": []
+    },
+    {
       "id": "t_mxv683p21pgga",
       "kind": "order",
       "label": "【测】第9轮-放假日历影响验证（待设计）",

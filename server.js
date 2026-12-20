@@ -1683,6 +1683,19 @@ function beEffectiveStatus(o, nowMs){
      && new Date(o.deadline).getTime() < nowMs) return "已逾期";
   return o.status;
 }
+// 没开工超时：下单后超过 7 个工作日仍未开工（与前端 notStartedOverdue 同口径）
+function beNotStartedOverdue(o, nowMs){
+  if(!o || o.status === "已完成" || o.startedAt || !o.createdAt) return false;
+  const s = new Date(o.createdAt);
+  if(isNaN(s.getTime())) return false;
+  const now = new Date(nowMs);
+  const today = new Date(now); today.setHours(0,0,0,0);
+  const start = new Date(s); start.setHours(0,0,0,0);
+  let n = 0; const cur = new Date(start);
+  for(let i=0;i<400;i++){ cur.setDate(cur.getDate()+1); if(cur.getTime()>=today.getTime()) break; if(isWorkDayDate(cur)) n++; }
+  if(isWorkDayDate(today)) n += (now.getTime()-today.getTime())/86400000;
+  return Math.floor(n) > 7;
+}
 function buildAnalyticsSnapshot(month){
   const nowMs = Date.now();
   const monthOrders = DB.orders.filter(o => orderMonthOf(o) === month);
@@ -1690,9 +1703,9 @@ function buildAnalyticsSnapshot(month){
   const done = monthOrders.filter(o => o.status === "已完成");
   const active = monthOrders.filter(o => o.status !== "已完成");
 
-  // 状态分布（活跃状态过 deadline 计为已逾期）
-  const status = { "待接单":0, "待设计":0, "设计中":0, "待渲染":0, "渲染中":0, "已完成":0, "已逾期":0 };
-  monthOrders.forEach(o => { const s = beEffectiveStatus(o, nowMs); status[s]=(status[s]||0)+1; });
+  // 状态分布（超时统一口径：没开工超 7 个工作日 或 过 deadline 的在制单 → 「超时」）
+  const status = { "待接单":0, "待设计":0, "设计中":0, "待渲染":0, "渲染中":0, "已完成":0, "超时":0 };
+  monthOrders.forEach(o => { const s = (beNotStartedOverdue(o,nowMs) || beEffectiveStatus(o,nowMs)==="已逾期") ? "超时" : o.status; status[s]=(status[s]||0)+1; });
 
   // 返工原因分布
   const rework = { "质量问题":0, "理解偏差":0, "需求变更":0 };
@@ -1718,10 +1731,15 @@ function buildAnalyticsSnapshot(month){
     designType[k]=(designType[k]||0)+1;
   });
 
-  // 人员载荷：保存时刻全员在手数（与人员负载面板 loadOf 一致，不受当月订单过滤）
+  // 人员载荷：保存时刻全员在手数（与前端 loadOf 同口径：指派/设计/渲染任一身份都算）
   const loads = {};
   (DB.members||[]).forEach(m => {
-    loads[m.name] = DB.orders.filter(o => o.assignee === m.name && o.status !== "已完成").length;
+    loads[m.name] = DB.orders.filter(o => {
+      const involved = o.assignee === m.name || o.designer === m.name || o.renderer === m.name;
+      if(!involved || o.status === "已完成") return false;
+      if(o.renderer === m.name && o.designer !== m.name && (o.renderDoneAt || o.renderReview)) return false; // 只做渲染且已交回
+      return true;
+    }).length;
   });
   // 当月实施记录：每人当月完成单数（仅统计归到本月且已完成的工单）
   const doneLoads = {};
@@ -1730,7 +1748,7 @@ function buildAnalyticsSnapshot(month){
   });
 
   // 顶部汇总指标
-  const overdue = monthOrders.filter(o => beEffectiveStatus(o,nowMs) === "已逾期").length;
+  const overdue = monthOrders.filter(o => beNotStartedOverdue(o,nowMs) || beEffectiveStatus(o,nowMs) === "已逾期").length;
   const urgent = monthOrders.filter(o => String(o.priority).startsWith("加急-")).length;
   const reworkOrders = monthOrders.filter(o => (o.reworkCount||0) > 0);
   const reworkTotal = monthOrders.reduce((a,o)=>a+(o.reworkCount||0),0);

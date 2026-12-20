@@ -2033,7 +2033,7 @@ function savePrefsRemote(immediate){
 
 /* ---------- 远程数据层 ---------- */
 let ME = null;
-const FETCH_TIMEOUT = 15000;
+const FETCH_TIMEOUT = 30000;
 async function fetchJSON(url, options){
   const ctrl = new AbortController();
   const timer = setTimeout(()=>ctrl.abort(), FETCH_TIMEOUT);
@@ -2067,7 +2067,11 @@ const api = {
 };
 function saveDB(){ /* 状态由服务端统一保存 */ }
 async function loadDB(){
-  const r = await api.get("/api/state");
+  let r = await api.get("/api/state");
+  if(!r.ok){                       // 首次失败自动重试一次（网络抖动/服务瞬时忙）
+    await new Promise(res=>setTimeout(res,800));
+    r = await api.get("/api/state");
+  }
   if(!r.ok) throw new Error(r.error || "加载失败");
   DB = r.db;
   ME = r.user;
@@ -2333,10 +2337,22 @@ function timeStatus(o){
   if(elapsed >= total * warnRatio) return "预警";
   return "正常";
 }
+// 没开工的单：仍在「待接单」，或已指派但还没点「开始设计」（startedAt 为空）
+function isNotStarted(o){
+  if(!o || o.status==="已完成") return false;
+  if(o.status==="待接单") return true;
+  return !o.startedAt;
+}
+// 没开工超时：下单后超过 7 个工作日仍未开工（与待接单响应超时同口径）
+function notStartedOverdue(o){
+  if(!isNotStarted(o) || !o.createdAt) return false;
+  return respAgeDays(o) > RESP_OVER_DAYS;
+}
 // 工单状态三态统一口径（工作台「工单状态」卡 + 点击下钻筛选共用）：
-// timeStatus 优先；尚未起算但已过截止时间的在制单兜底归「超时」，保证卡片数字与筛选结果一致
+// 没开工的单按「下单超 7 个工作日」判超时；已开工按工期算；过了截止时间兜底归「超时」（原「已逾期」统一显示「超时」）
 function workOrderStatus(o){
   if(!o || o.status==="已完成") return "";
+  if(isNotStarted(o)) return notStartedOverdue(o) ? "超时" : "";
   const t = timeStatus(o);
   if(t) return t;
   return effectiveStatus(o)==="已逾期" ? "超时" : "";
@@ -2379,17 +2395,21 @@ function daysLeft(o){
   }
   return workDaysIn(today, endD) + Math.round(suspended);
 }
-// 工期天数文案：已超时但整天数为 0 时显示「已超期」，避免出现「超时 · 剩 0 天」这种自相矛盾的显示
+// 工期天数文案：没开工的单按「下单起算」显示未开工超时；已开工按截止日期算；已超时但整天数为 0 时显示「已超期」
 function dueDaysText(o){
+  if(isNotStarted(o)){
+    if(!o.createdAt) return "";
+    return workOrderStatus(o)==="超时" ? `未开工 · 超 ${Math.max(1, respAgeDays(o) - RESP_OVER_DAYS)} 个工作日` : "";
+  }
   const dl = daysLeft(o);
   if(dl===null || dl===undefined) return "";
   if(workOrderStatus(o)==="超时" && dl>=0) return "已超期";
   return dl>=0 ? `剩 ${dl} 个工作日` : `超 ${-dl} 个工作日`;
 }
 function isActive(o){ return o.status !== "已完成"; }
-// 成员当前在手（未完成）订单数
+// 成员当前在手（未完成）订单数：与「我的代办」同口径——指派/设计/渲染任一身份都算，提交交回或整单完成才算放下
 function loadOf(name){
-  return (DB && DB.orders || []).filter(o=>o.assignee===name && isActive(o)).length;
+  return (DB && DB.orders || []).filter(o=>isMyOrder(o,name) && !myOrderFinished(o,name) && isActive(o)).length;
 }
 /* 可见范围：管理者/负责人看全部；其他人只看「自己创建的 +指派给自己的」
    （运营下单一律看得到自己那张单） */
@@ -2698,9 +2718,9 @@ function getMyTodos(){
     if(myOrderFinished(o, name)) return false; // 规则 3：提交/完成后才消失
     return true;                               // 规则 2：不管是否待我处理都显示
   });
-  // 排序：① 已逾期 → ② 待接单（响应超时 > 预警 > 正常）→ ③ 其他；同组按截止时间（紧急在前），再按编号兜底
+  // 排序：① 超时 → ② 待接单（响应超时 > 预警 > 正常）→ ③ 其他；同组按截止时间（紧急在前），再按编号兜底
   const rank=o=>{
-    if(effectiveStatus(o)==="已逾期")return 1;
+    if(workOrderStatus(o)==="超时")return 1;
     if(o.status==="待接单")return 2;
     return 3;
   };
@@ -2781,7 +2801,7 @@ function viewWorkbench(){
   const name = currentUserName();
   const mine = visibleOrders().filter(o=>workTableOf(o)===currentWorkTable);
   const active = mine.filter(isActive);
-  const overdue = mine.filter(o=>effectiveStatus(o)==="已逾期");
+  const overdue = mine.filter(o=>workOrderStatus(o)==="超时");
   const doneThisWeek = mine.filter(o=>o.status==="已完成");
   const rework = mine.filter(o=>o.reworkCount>0);
 
@@ -2954,7 +2974,7 @@ function viewWorkbench(){
     ${overdue.length ? `
       <div class="dan-banner">
         <span style="font-size:18px;display:inline-flex">${sysIcon("alarm")}</span>
-        <div><b>有 ${overdue.length} 个订单已逾期</b>，请及时跟进：${overdue.slice(0,3).map(o=>`<span class="tag" style="background:#fff;color:var(--dan)" title="${esc(o.id)} · ${esc(o.requester||o.createdBy||"-")} · ${esc(o.title)}">${esc(o.requester||o.createdBy||"-")} · ${esc(o.title)}</span>`).join("")}</div>
+        <div><b>有 ${overdue.length} 个订单超时</b>，请及时跟进：${overdue.slice(0,3).map(o=>`<span class="tag" style="background:#fff;color:var(--dan)" title="${esc(o.id)} · ${esc(o.requester||o.createdBy||"-")} · ${esc(o.title)}">${esc(o.requester||o.createdBy||"-")} · ${esc(o.title)}</span>`).join("")}</div>
       </div>` : ""}
 
     <div class="grid g4 mb16">
@@ -3023,7 +3043,8 @@ function avgProdHours(){
 function statusBars(){
   const counts = {};
   STATUS_ALL.forEach(s=>counts[s]=0);
-  visibleOrders().forEach(o=>{ if(workTableOf(o)!==currentWorkTable) return; const s = effectiveStatus(o); if(counts[s]!==undefined) counts[s]++; });
+  counts["超时"]=0;
+  visibleOrders().forEach(o=>{ if(workTableOf(o)!==currentWorkTable) return; const s = (workOrderStatus(o)==="超时"||effectiveStatus(o)==="已逾期") ? "超时" : o.status; if(counts[s]!==undefined) counts[s]++; });
   const max = Math.max(...Object.values(counts), 1);
   return Object.entries(counts).filter(([,v])=>v>0).map(([k,v])=>`
     <div class="bar-row">
@@ -3033,7 +3054,7 @@ function statusBars(){
     </div>`).join("") || `<div class="empty">暂无数据</div>`;
 }
 function statusColor(s){
-  const m = { "待接单":"#e8930c","设计中":"#4a56d6","渲染中":"#7c5cf0","已完成":"#22a06b","已逾期":"#e5484d" };
+  const m = { "待接单":"#e8930c","设计中":"#4a56d6","渲染中":"#7c5cf0","已完成":"#22a06b","已逾期":"#e5484d","超时":"#e5484d" };
   return m[s] || "#3b6ef6";
 }
 
@@ -3127,7 +3148,7 @@ function orderFilteredList(skipDue){
     if(ORD_JUMP.renderer) list = list.filter(o=>(o.renderer||"")===ORD_JUMP.renderer);
     if(ORD_JUMP.assignee) list = list.filter(o=>(o.assignee||"")===ORD_JUMP.assignee);
     if(ORD_JUMP.assignees && ORD_JUMP.assignees.length) list = list.filter(o=>ORD_JUMP.assignees.includes(o.assignee||""));
-    if(ORD_JUMP.overdue) list = list.filter(o=>effectiveStatus(o)==="已逾期");
+    if(ORD_JUMP.overdue) list = list.filter(o=>workOrderStatus(o)==="超时");
     if(ORD_JUMP.monthDone) list = list.filter(o=>o.status==="已完成" && orderMonthOf(o)===ORD_JUMP.monthDone);
     if(ORD_JUMP.needModel) list = list.filter(o=>o.needModeling===true||o.needModeling==="是");
     if(ORD_JUMP.noModel) list = list.filter(o=>!(o.needModeling===true||o.needModeling==="是"));
@@ -3305,7 +3326,7 @@ function buildOrdCells(o, C){
     title: `<td class="title-cell" style="cursor:pointer" title="${esc(o.title)}" onclick="openOrderTab('${o.id}')"><div class="fw6 t-main">${esc(o.title)}</div>${o.remark?`<div class="tsub fs12">${esc(o.remark)}</div>`:""}</td>`,
     dtype: `<td><span class="tag">${esc(o.designType)} · ${o.sheetCount}张</span></td>`,
     proj: `<td><span class="proj-tag" style="background:${projColorOf(o.projectGroup)[0]};color:${projColorOf(o.projectGroup)[1]}">${esc(o.projectGroup||"-")}</span>${o.priority?`<div class="tsub fs12" style="margin-top:2px"><span class="pri-tag pri-${o.priority}">${o.priority}</span></div>`:""}</td>`,
-    dur: `<td>${o.status==="待接单"?'<span class="tsub">—</span>':timeBadge(o)}${o.status!=="待接单"&&dl!==null&&dl!==undefined&&isActive(o)?`<div class="tsub fs12" style="margin-top:3px">${dueDaysText(o)}</div>`:""}</td>`,
+    dur: `<td>${timeBadge(o)}${dl!==null&&dl!==undefined&&isActive(o)&&(o.startedAt||workOrderStatus(o)==="超时")?`<div class="tsub fs12" style="margin-top:3px">${dueDaysText(o)}</div>`:""}</td>`,
     deliver: `<td>${fmtD(designDoneAt(o))}</td>`,
     dstage: `<td class="ord-stage"><div style="margin-bottom:6px">${designBadge}</div><div style="font-size:12px">${esc(o.designer||o.assignee||"待派")}</div>${designTime?`<div class="tsub fs12" style="margin-top:1px">${designTime}</div>`:""}</td>`,
     dimg: ordThumbCell(o,"design",fi>=1),
@@ -3359,7 +3380,7 @@ function viewOrders(){
       </div>
       <div style="display:flex;gap:8px;margin-left:auto">
         <button class="btn btn-line" onclick="openOrderSettingsModal()" title="工单中心设置">${sysIcon("settings")}</button>
-        <button class="btn btn-pri" onclick="go('neworder')">${sysIcon("order-new")} 新建工单</button>
+        ${canPage("neworder")?`<button class="btn btn-pri" onclick="go('neworder')">${sysIcon("order-new")} 新建工单</button>`:""}
       </div>
     </div>
 
@@ -3779,7 +3800,7 @@ function viewNewOrder(){
     </div>
 
     <div class="card">
-      <div class="card-title"><div class="dot"></div>资料附件</div>
+      <div class="card-title"><div class="dot"></div>资料附件<span class="req">*</span></div>
       <div class="tsub mb12">支持 Word / Excel / PPT 等常用格式。</div>
       <div id="attDrop" class="att-drop" data-media-zone="neworder-files">
         <div class="att-hint">📂 拖拽文件到此处，或 Ctrl+V 粘贴，或
@@ -3938,7 +3959,7 @@ function viewDetail(){
           ${timeBadge(o)}
           <span class="pri-tag pri-${o.priority}">${o.priority}</span>
           ${o.durationDays?`<span class="tag blue">工期 ${o.durationDays} 天${o.needModeling?"（含建模）":"（纯排版）"}</span>`:""}
-          ${o.deadlineOverdue||st==="已逾期"?`<span class="badge b-back">已逾期</span>`:""}
+          ${o.deadlineOverdue||st==="已逾期"?`<span class="badge b-back">超时</span>`:""}
           ${o.reworkCount?`<span class="badge b-rework">返工${o.reworkCount}次</span>`:""}
         </div>
       </div>
@@ -5267,7 +5288,7 @@ function viewPerms(){
         <div class="tsub mb12">同职称的人也可以单独加/减权限。优先级：个人削减 &gt; 个人追加 &gt; 职称权限</div>
         ${users.length ? `
           <div class="filters">
-            <select id="permUserSel" style="width:260px">
+            <select id="permUserSel" style="width:260px" onchange="PERM_UI.userId=this.value;render()">
               ${users.map(u=>`<option value="${u.id}" ${selUser&&selUser.id===u.id?"selected":""}>${esc(u.name)}（${esc(u.roleName)}）${u.isSuper?" ⭐":""}</option>`).join("")}
             </select>
             ${selUser?`<span class="tsub">可下放人：${selUser.grantedBy?esc((users.find(x=>x.id===selUser.grantedBy)||{name:"—"}).name):"—"}</span>`:""}
@@ -5377,8 +5398,8 @@ function buildAnalyticsLive(month){
   const done = monthOrders.filter(o=>o.status==="已完成");
   const active = monthOrders.filter(o=>o.status!=="已完成");
 
-  const status = {"待接单":0,"设计中":0,"渲染中":0,"已完成":0,"已逾期":0};
-  monthOrders.forEach(o=>{ const s=effectiveStatus(o); status[s]=(status[s]||0)+1; });
+  const status = {"待接单":0,"待设计":0,"设计中":0,"待渲染":0,"渲染中":0,"已完成":0,"超时":0};
+  monthOrders.forEach(o=>{ const s=(workOrderStatus(o)==="超时"||effectiveStatus(o)==="已逾期")?"超时":o.status; status[s]=(status[s]||0)+1; });
 
   const rework = {"质量问题":0,"理解偏差":0,"需求变更":0};
   monthOrders.forEach(o=>(o.reworkRecords||[]).forEach(r=>{ rework[r.category]=(rework[r.category]||0)+1; }));
@@ -5401,7 +5422,7 @@ function buildAnalyticsLive(month){
     doneLoads[m.name] = monthOrders.filter(o=>o.assignee===m.name && o.status==="已完成").length;
   });
 
-  const overdue = monthOrders.filter(o=>effectiveStatus(o)==="已逾期").length;
+  const overdue = monthOrders.filter(o=>workOrderStatus(o)==="超时"||effectiveStatus(o)==="已逾期").length;
   const urgent = monthOrders.filter(o=>String(o.priority).startsWith("加急-")).length;
   const reworkOrders = monthOrders.filter(o=>(o.reworkCount||0)>0);
   const reworkTotal = monthOrders.reduce((a,o)=>a+(o.reworkCount||0),0);
@@ -5500,7 +5521,7 @@ function viewAnalytics(){
 
     <div class="grid g4 mb16">
       <div class="stat"><div class="stat-label">${sysIcon("package","sys-ic-stat")} 在手订单</div><div class="stat-val">${s.active}</div><div class="stat-sub">当月总单 ${s.total}</div></div>
-      <div class="stat"><div class="stat-label">${sysIcon("alarm","sys-ic-stat")} 逾期数量</div><div class="stat-val t-dan">${s.overdue}</div><div class="stat-sub">加急占比 ${s.total?Math.round(s.urgent/s.total*100):0}%</div></div>
+      <div class="stat"><div class="stat-label">${sysIcon("alarm","sys-ic-stat")} 超时数量</div><div class="stat-val t-dan">${s.overdue}</div><div class="stat-sub">加急占比 ${s.total?Math.round(s.urgent/s.total*100):0}%</div></div>
       <div class="stat"><div class="stat-label">${sysIcon("progress-ring","sys-ic-stat")} 准时交付率</div><div class="stat-val">${s.onTimeRate}%</div><div class="stat-sub">平均制作 ${s.avgHours}h</div></div>
       <div class="stat"><div class="stat-label">${sysIcon("doc-badge","sys-ic-stat")} 返工率</div><div class="stat-val">${s.reworkRate}%</div><div class="stat-sub">单均返工 ${s.reworkAvg} 次</div></div>
     </div>
@@ -6696,7 +6717,7 @@ function viewTeam(){
               <div class="mini-order" onclick="goDetail('${o.id}')">
                 <div class="mo-id">${esc(o.id)}</div>
                 <div class="mo-t">${esc(o.title)}</div>
-                <div class="mo-f"><span>${effectiveStatus(o)}</span><span>${fmtD(o.expectedDelivery)}</span></div>
+                <div class="mo-f"><span>${(workOrderStatus(o)==="超时"||effectiveStatus(o)==="已逾期")?"超时":effectiveStatus(o)}</span><span>${fmtD(o.expectedDelivery)}</span></div>
               </div>`).join("") : `<div class="tsub fs12">暂无在制订单</div>`}
           </div>` : ""}
       </div>`;
@@ -6811,7 +6832,7 @@ function pickDispatch(oid,name,btn){
 function openAssignTaskModal(){
   const scope = assignScope();
   if(!scope){ toast("你没有直接派单权限", "warn"); return; }
-  const list = (DB.members||[]).filter(m=>m.team==="平面组").sort((a,b)=>loadOf(a.name)-loadOf(b.name));
+  const list = (DB.members||[]).filter(m=>m.team==="平面组" && memberWorkTableOf(m)===currentWorkTable).sort((a,b)=>loadOf(a.name)-loadOf(b.name));
   openModal(modalShell("安排新任务 · 直接指派", `
     <div class="form-item">
       <label>任务标题<span class="req">*</span></label>
@@ -6825,7 +6846,7 @@ function openAssignTaskModal(){
           ? list.map((m,i)=>`<option value="${esc(m.name)}">${esc(m.name)}（${esc(m.team||m.role||"—")}）— 在手 ${loadOf(m.name)} 单${i===0?"（最闲·推荐）":""}</option>`).join("")
           : '<option value="">（无可派成员）</option>'}
       </select>
-      <div class="hint">提交后直接进入「设计中」，对方立即开工</div>
+      <div class="hint">提交后进入「待设计」，等对方确认后才开工</div>
     </div>
     <div class="form-item">
       <label>设计类型</label>
@@ -6884,6 +6905,7 @@ async function confirmAssignTask(btn){
     assignee: v("t_assignee"),
     dueDate: v("t_due")||"",
     department: "内部安排",
+    workTable: currentWorkTable,
     attachments: [],
   };
   const r = await apiAct("create_order", null, payload);
@@ -6923,7 +6945,7 @@ function viewDispatch(){
   const orderCard = (o, list, isModel) => {
     const selId = "ds_sel_" + o.id;
     const dl = daysLeft(o);
-    const overdue = dl!==null && dl<0;
+    const overdue = workOrderStatus(o)==="超时";
     const isUrgent = String(o.priority).startsWith("加急-");
     const isKey = o.priority==="核心货品"||o.priority==="重点货品";
     const accent = isUrgent?"var(--dan)":isKey?"var(--warn)":"var(--pri)";
@@ -6942,7 +6964,7 @@ function viewDispatch(){
       <div class="dp-meta">
         <span>${esc(o.designType)}</span><i>·</i><span>${o.sheetCount}张</span><i>·</i>
         <span>工期${o.durationDays||"—"}天</span><i>·</i>
-        <span class="${overdue?'dp-over':''}">截止 ${fmtD(o.expectedDelivery)}${overdue?' · 已逾期':''}</span>
+        <span class="${overdue?'dp-over':''}">截止 ${fmtD(o.expectedDelivery)}${overdue?' · 超时':''}</span>
         ${isPlaceholder(o)?`<span class="tag" style="background:var(--warn-bg,#fff3e0);color:var(--warn)">⚠ 占位待确认开始</span>`:""}
       </div>
       <div class="dp-pick">
@@ -9469,15 +9491,7 @@ async function submitNewOrder(btn){
 function bindPageEvents(){
   // 顶部 tab
   document.querySelectorAll(".top-tab").forEach(el=>{
-    el.onclick = ()=>{
-      ORD_PRODUCING_ONLY = false; ORD_JUMP_SELF = ""; ORD_JUMP = null;   // 顶部标签普通导航：解除看板一次性筛选
-      if(el.dataset.page==="neworder") resetNewOrderGate();
-      document.querySelectorAll(".top-tab").forEach(t=>t.classList.remove("active"));
-      el.classList.add("active");
-      CUR_PAGE = el.dataset.page;
-      if(CUR_PAGE!=="detail"){ CUR_ORDER_ID = null; DETAIL_KEEP_SIDEBAR = false; }
-      render();
-    };
+    el.onclick = ()=>{ go(el.dataset.page); };   // 与侧边栏同走 go()：更新 hash/刷新数据/支持浏览器后退
     el.classList.toggle("active", el.dataset.page===CUR_PAGE || (CUR_PAGE==="detail" && el.dataset.page==="orders"));
   });
   // 工单列表复选框（M4 批量）
@@ -9762,6 +9776,7 @@ async function go(page){
     }
     toast("数据刷新失败，当前显示上次数据", "warn");
   }
+  hideBootError();   // 导航成功后收起可能残留的「加载失败」横幅
   CUR_PAGE = page;
   CUR_ORDER_ID = null;
   DETAIL_KEEP_SIDEBAR = false;  // 离开详情页后复位，避免影响后续从工单中心进入的详情页
