@@ -8427,11 +8427,18 @@
       "by": "系统管理员",
       "action": "调整个人权限",
       "detail": "对象「周梓端」权限已更新"
+    },
+    {
+      "id": "mxv4kprvx8oy7",
+      "at": "2026-12-20T00:46:03.643Z",
+      "by": "系统管理员",
+      "action": "批量删除工单",
+      "detail": "删除 1 张（20261220-TMND-019），已移入回收站"
     }
   ],
   "schemaVersion": 20,
-  "autoNo": 18,
-  "rev": 288,
+  "autoNo": 19,
+  "rev": 294,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -9425,7 +9432,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-20T00:06:49.026Z",
+  "updatedAt": "2026-12-20T00:50:23.707Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
       "系统管理员",
