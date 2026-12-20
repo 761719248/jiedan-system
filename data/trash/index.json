@@ -1,19 +1,19 @@
 {
   "items": [
     {
-      "id": "t_mxv4kprg1vzo4",
+      "id": "t_mxv683p21pgga",
       "kind": "order",
-      "label": "【测】第8轮复核-安排新任务落点（待设计）",
-      "deletedAt": "2026-12-20T00:46:03.628Z",
+      "label": "【测】第9轮-放假日历影响验证（待设计）",
+      "deletedAt": "2026-12-20T01:32:14.390Z",
       "deletedBy": "系统管理员",
       "keepDays": 30,
       "payload": {
         "order": {
-          "id": "20261220-TMND-019",
-          "title": "【测】第8轮复核-安排新任务落点",
-          "desc": "第8轮复核问题#8：从计生表建单看落点",
+          "id": "20261220-TMND-020",
+          "title": "【测】第9轮-放假日历影响验证",
+          "desc": "第9轮测试：12月21日标了「休」，验证交期是否顺延到 12-22",
           "createdBy": "系统管理员",
-          "createdAt": "2026-12-20T00:43:33.107Z",
+          "createdAt": "2026-12-20T01:31:06.052Z",
           "requester": "系统管理员",
           "department": "系统管理员",
           "projectGroup": "天猫旗舰店",
@@ -23,14 +23,14 @@
           "sizeSpec": "800x800",
           "needModeling": false,
           "durationDays": 1,
-          "expectedDelivery": "2026-12-21T00:43:33.107Z",
+          "expectedDelivery": "2026-12-22T01:31:06.052Z",
           "priority": "普通货品",
           "urgentReason": "",
           "remark": "",
           "workTable": "情趣",
           "estimateHours": 8,
-          "estimatedStart": "2026-12-20T00:43:33.107Z",
-          "deadline": "2026-12-21T00:43:33.107Z",
+          "estimatedStart": "2026-12-20T01:31:06.052Z",
+          "deadline": "2026-12-22T01:31:06.052Z",
           "assignee": "黄嘉豪",
           "collaborators": [],
           "designer": "黄嘉豪",
@@ -63,15 +63,15 @@
           "subOrders": [],
           "logs": [
             {
-              "id": "mxv4hhmbjx3f9",
-              "at": "2026-12-20T00:43:33.107Z",
+              "id": "mxv66mys9rs1t",
+              "at": "2026-12-20T01:31:06.052Z",
               "by": "系统管理员",
               "action": "创建工单",
               "detail": "提交需求并直接指派给 黄嘉豪，等待本人确认开始"
             },
             {
-              "id": "mxv4hhmb7w0vx",
-              "at": "2026-12-20T00:43:33.107Z",
+              "id": "mxv66mys17y1t",
+              "at": "2026-12-20T01:31:06.052Z",
               "by": "系统管理员",
               "action": "指派",
               "detail": "分配给 黄嘉豪"
