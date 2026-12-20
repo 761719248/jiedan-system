@@ -20,7 +20,7 @@
   {
     "token": "9e98b408352a1e0855712b956e0059747bd0884634cf0597",
     "userId": "mwvwuiurb7zww",
-    "expiresAt": 1800308977881,
+    "expiresAt": 1800330834075,
     "authVersion": 0
   },
   {
@@ -39,6 +39,12 @@
     "token": "400704795c09b45a2cfcdeac46a38c6bb93eeb2b5b82b332",
     "userId": "mwvwuiurb7zww",
     "expiresAt": 1800304300328,
+    "authVersion": 0
+  },
+  {
+    "token": "5b4cc5cdbcfa107902b05049b55e7f60ded88c7f26a71986",
+    "userId": "mwvwuiurb7zww",
+    "expiresAt": 1800330187665,
     "authVersion": 0
   }
 ]

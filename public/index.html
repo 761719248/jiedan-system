@@ -693,8 +693,8 @@ td.ord-thumbcell.sel{box-shadow:inset 0 0 0 1px var(--pri)}
 .dp-actions{display:flex;gap:9px;align-items:center}
 .dp-sel{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 11px;background:#fafbfe;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:.16s}
 .dp-sel:hover{border-color:var(--pri);background:#fff}
-.dp-btn{flex-shrink:0;height:38px;padding:0 18px;border:none;border-radius:9px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(59,110,246,.28);transition:.16s;white-space:nowrap}
-.dp-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(59,110,246,.38)}
+.dp-btn{flex-shrink:0;height:38px;padding:0 18px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--pri);font-size:13px;font-weight:700;cursor:pointer;box-shadow:none;transition:.16s;white-space:nowrap}
+.dp-btn:hover:not(:disabled){transform:translateY(-1px);background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(59,110,246,.38)}
 .dp-btn:disabled{opacity:.5;cursor:not-allowed}
 .mw-table{--mw-col:110px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .mw-canvas{position:relative;overflow:visible}
@@ -6968,7 +6968,7 @@ function viewDispatch(){
         ${isPlaceholder(o)?`<span class="tag" style="background:var(--warn-bg,#fff3e0);color:var(--warn)">⚠ 占位待确认开始</span>`:""}
       </div>
       <div class="dp-pick">
-        <div class="dp-step">① 点选接手人${projLead?`（本项目负责：${esc(projLead)}）`:""}（含"项目负责"优先，绿=空闲 黄=适中 红=高负荷）</div>
+        
         <div class="dp-chips">
           ${sorted.length ? sorted.map((m,i)=>{
             const ld=loadOf(m.name); const cls=ld>=4?"full":ld>=2?"mid":"free";
@@ -6976,7 +6976,7 @@ function viewDispatch(){
             return `<button type="button" class="dp-chip ${cls}${i===0?" on":""}" onclick="pickDispatch('${o.id}','${esc(m.name)}',this)"><span class="dc-av">${esc(m.name[0])}</span>${esc(m.name)}<b>${ld}单</b>${isLead?"<em class='dp-projlead'>项目负责</em>":(i===0?"<em>推荐</em>":"")}</button>`;
           }).join("") : '<span class="tsub fs12">暂无成员</span>'}
         </div>
-        <button class="dp-btn dp-go" ${sorted.length?"":"disabled"} onclick="doDispatch('${o.id}','${selId}',${isModel})">② 派给 <b id="go_${o.id}">${defName?esc(defName):"—"}</b></button>
+        <button class="dp-btn dp-go" ${sorted.length?"":"disabled"} onclick="doDispatch('${o.id}','${selId}',${isModel})">派给 <b id="go_${o.id}">${defName?esc(defName):"—"}</b></button>
         <input type="hidden" id="${selId}" value="${esc(defName)}">
       </div>
     </div>`;
