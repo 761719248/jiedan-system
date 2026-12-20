@@ -157,7 +157,7 @@
       }
     },
     "grantedBy": "mwvwuiurb7zww",
-    "lastLoginAt": "2026-12-19T22:49:20.445Z",
+    "lastLoginAt": "2026-12-20T00:03:03.401Z",
     "createdAt": "2026-11-25T13:09:06.399Z"
   },
   {
@@ -429,35 +429,33 @@
     "isSuper": false,
     "enabled": true,
     "permAdd": {
-      "pages": {},
-      "actions": {},
-      "admin": {}
-    },
-    "permRemove": {
-      "pages": {},
-      "actions": {},
-      "admin": {}
-    },
-    "permScope": {
       "pages": {
-        "workbench": true,
-        "orders": true,
+        "workbench": false,
+        "orders": false,
         "neworder": false,
-        "analytics": true,
+        "analytics": false,
         "team": false,
-        "logs": true,
+        "dispatch": false,
+        "logs": false,
         "perms": false,
         "accounts": false,
         "roles": false,
         "notices": false,
-        "datamgr": false
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
       },
       "actions": {
         "create": false,
-        "dispatch": true,
-        "model": true,
-        "assignmodel": true,
-        "finish": true,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
         "change": false,
         "reassign": false
       },
@@ -469,13 +467,114 @@
         "roles": false,
         "grant": false,
         "notice": false,
+        "settings": false,
         "data": false,
-        "backup": false
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permRemove": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "dispatch": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "start": false,
+        "model": true,
+        "assignmodel": true,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
       }
     },
     "grantedBy": "mwvwuiurb7zww",
     "createdAt": "2026-11-25T14:07:47.02Z",
-    "lastLoginAt": "2026-12-19T22:43:00.549Z"
+    "lastLoginAt": "2026-12-20T00:02:25.038Z"
   },
   {
     "id": "mww77fwvdgh82",

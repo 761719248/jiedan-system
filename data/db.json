@@ -6630,9 +6630,9 @@
       "estimateHours": 8,
       "estimatedStart": "2026-12-19T20:26:52.692Z",
       "deadline": "2026-12-20T20:26:52.692Z",
-      "assignee": "梁紫兰",
+      "assignee": "周梓端",
       "collaborators": [],
-      "designer": "梁紫兰",
+      "designer": "周梓端",
       "renderer": "",
       "status": "待设计",
       "version": 1,
@@ -6688,6 +6688,20 @@
           "by": "系统管理员",
           "action": "重新分配",
           "detail": "梁紫兰 → 梁紫兰：【测】第7轮改派测试-交接说明，等待新人确认开始"
+        },
+        {
+          "id": "mxv2anzs068ba",
+          "at": "2026-12-19T23:42:15.544Z",
+          "by": "系统管理员",
+          "action": "重新分配",
+          "detail": "梁紫兰 → 梁紫兰：【测】第7轮改派测试2，等待新人确认开始"
+        },
+        {
+          "id": "mxv2c4x3zt9f0",
+          "at": "2026-12-19T23:43:24.135Z",
+          "by": "系统管理员",
+          "action": "重新分配",
+          "detail": "梁紫兰 → 周梓端：【测】第7轮测试-复原给周梓端，等待新人确认开始"
         }
       ],
       "actualHours": 0,
@@ -8378,11 +8392,46 @@
       "by": "系统管理员",
       "action": "调整个人权限",
       "detail": "对象「系统管理员」权限已更新"
+    },
+    {
+      "id": "mxv2ekadbg3hc",
+      "at": "2026-12-19T23:45:17.365Z",
+      "by": "系统管理员",
+      "action": "批量删除工单",
+      "detail": "删除 1 张（20261220-TMND-018），已移入回收站"
+    },
+    {
+      "id": "mxv2fk1big74m",
+      "at": "2026-12-19T23:46:03.695Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「系统管理员」权限已更新"
+    },
+    {
+      "id": "mxv2g3cylykcn",
+      "at": "2026-12-19T23:46:28.738Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「系统管理员」权限已更新"
+    },
+    {
+      "id": "mxv2gvcaosmq4",
+      "at": "2026-12-19T23:47:05.002Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「周梓端」权限已更新"
+    },
+    {
+      "id": "mxv2hfougycn1",
+      "at": "2026-12-19T23:47:31.374Z",
+      "by": "系统管理员",
+      "action": "调整个人权限",
+      "detail": "对象「周梓端」权限已更新"
     }
   ],
   "schemaVersion": 20,
-  "autoNo": 17,
-  "rev": 277,
+  "autoNo": 18,
+  "rev": 288,
   "userPrefs": {
     "mwvwuiurb7zww": {
       "orderFilter": {
@@ -8765,8 +8814,8 @@
         "page": 1
       },
       "orderSort": {
-        "key": "__due",
-        "dir": "asc"
+        "key": "createdAt",
+        "dir": "desc"
       },
       "pageSize": 50,
       "ordCols": [
@@ -9376,9 +9425,10 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T23:40:54.352Z",
+  "updatedAt": "2026-12-20T00:06:49.026Z",
   "requesterHistory": {
     "mwvwuiurb7zww": [
+      "系统管理员",
       "测试员",
       "周千宇"
     ],
@@ -9389,9 +9439,9 @@
   "feedbacks": [],
   "newOrderForm": {
     "mwvwuiurb7zww": {
-      "projectGroup": "天猫-古士臣-女用",
+      "projectGroup": "",
       "designType": "主图",
-      "priority": "加急-普通货品",
+      "priority": "普通货品",
       "sheetCount": 1,
       "remark": ""
     },
