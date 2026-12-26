@@ -1,0 +1,1405 @@
+[
+  {
+    "id": "mwvwuiurb7zww",
+    "username": "superadmin",
+    "name": "系统管理员",
+    "role": "管理员",
+    "dept": "信息中心",
+    "salt": "fa977d0751bcd674462753d9540d84d6",
+    "passHash": "e8ca9405c572d8778ccd61f837f85cb732f57d4b32936004656fc7da7452b8c07a76bfad1ea91537fad6c83404d2f5ca643239aa19e5fcebc3900799bdc0c923",
+    "avatar": "系",
+    "roleId": "role_admin",
+    "roleName": "管理员",
+    "isSuper": true,
+    "enabled": true,
+    "permAdd": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permRemove": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": true,
+        "analytics": true,
+        "team": true,
+        "dispatch": false,
+        "logs": true,
+        "perms": true,
+        "accounts": true,
+        "roles": true,
+        "notices": true,
+        "fields": false,
+        "datamgr": true,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": true,
+        "dispatch": true,
+        "start": false,
+        "model": true,
+        "assignmodel": true,
+        "submit": false,
+        "change": true,
+        "reassign": true
+      },
+      "admin": {
+        "users": true,
+        "user_add": true,
+        "user_edit": true,
+        "user_del": true,
+        "roles": true,
+        "grant": true,
+        "notice": true,
+        "settings": false,
+        "data": true,
+        "order_ops": false,
+        "backup": true,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "lastLoginAt": "2026-12-20T03:53:54.074Z",
+    "createdAt": "2026-11-25T13:09:06.399Z"
+  },
+  {
+    "id": "mwvwuiw8gfg4a",
+    "username": "yunying",
+    "name": "王运营",
+    "role": "运营",
+    "dept": "市场运营部",
+    "salt": "b5b2674834b11c70e3119fe427495b76",
+    "passHash": "7af879452bd883c6d31e78070374f9b20e27b24137ebee6158f3793926358b897219d10545dea93f52e8ec9262764d68d33428987c9e928c4f3854b2bdaa09f5",
+    "avatar": "王",
+    "roleId": "role_yunying",
+    "roleName": "运营",
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": true,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": true,
+        "dispatch": false,
+        "model": false,
+        "assignmodel": false,
+        "finish": true,
+        "change": true,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": null,
+    "lastLoginAt": "2026-12-11T10:45:24.811Z",
+    "createdAt": "2026-11-25T13:09:06.4Z"
+  },
+  {
+    "id": "mww6isdl935oa",
+    "username": "zqy",
+    "name": "周千宇",
+    "dept": "建模组",
+    "salt": "22a030fc7bfd5a5ad2cf1d0165e5b15a",
+    "passHash": "42b2e3f6bb6a015087c1cfede4f7f129b59fd63aeb0ee72f796c1d19f5790f3505b068db51b6c21c52d44cbde52e1288ed14a1f70b7280f827875c050f2477b4",
+    "avatar": "周",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "model": false,
+        "assignmodel": false,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "permRemove": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "model": false,
+        "assignmodel": false,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": true,
+        "analytics": true,
+        "team": true,
+        "logs": true,
+        "perms": true,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": false,
+        "assignmodel": true,
+        "finish": false,
+        "change": true,
+        "reassign": true
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T13:48:36.8Z",
+    "lastLoginAt": null,
+    "team": "建模组",
+    "isLead": false
+  },
+  {
+    "id": "mww77fvdxd9gl",
+    "username": "liwenjie",
+    "name": "李文杰",
+    "dept": "平面组",
+    "salt": "fb1b47dde0328196ec9ea4ae915893e4",
+    "passHash": "249348a25b502e88c004cc0b3a8761fefac6277d587ab16ca1bdb9f53ea53e57498c8eef82402f7824f14246f5809b5b1fd2692cd993a4e91b2421533a3bbc63",
+    "avatar": "李",
+    "roleId": "role_zhuguan",
+    "roleName": "主管",
+    "team": "平面组",
+    "isLead": true,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {
+        "review_design": true
+      },
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:46.993Z",
+    "lastLoginAt": "2026-12-12T15:32:53.679Z",
+    "extraRoleIds": [
+      "role_sheji"
+    ],
+    "role": "主管"
+  },
+  {
+    "id": "mww77fw5ajg4z",
+    "username": "zhouziduan",
+    "name": "周梓端",
+    "dept": "平面组",
+    "salt": "4c4b9c07d787f2e6ff6bcf5936d701db",
+    "passHash": "22c06933715318b8aeda1f91aa5baab8d6c0e2d212fb16e29cc583b913e0854354041d98c8f7d5a00845486bb3c616d48bc2218f4cbb122becc5f66e4a9af540",
+    "avatar": "周",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permRemove": {
+      "pages": {
+        "workbench": false,
+        "orders": false,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "dispatch": false,
+        "logs": false,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": false,
+        "start": false,
+        "model": false,
+        "assignmodel": false,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "dispatch": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "fields": false,
+        "datamgr": false,
+        "publicwork": false,
+        "hall": false,
+        "teamimg": false,
+        "mgmtstats": false,
+        "scoretpl": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "start": false,
+        "model": true,
+        "assignmodel": true,
+        "submit": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "settings": false,
+        "data": false,
+        "order_ops": false,
+        "backup": false,
+        "adjustlog": false,
+        "daily": false,
+        "monthlock": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.02Z",
+    "lastLoginAt": "2026-12-20T03:32:42.870Z"
+  },
+  {
+    "id": "mww77fwvdgh82",
+    "username": "yangzongdi",
+    "name": "杨宗迪",
+    "dept": "平面组",
+    "salt": "0fffc2cf0c88a8c0de1023adb9d48887",
+    "passHash": "5f1275165160e262925979ac7bf680a98b56a6122ff4c7ac81db40e2500bfa8779172973c74293ee989f833e64ec724da8cf9e6615faa075d53af0c7bb8117ae",
+    "avatar": "杨",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.047Z",
+    "lastLoginAt": "2026-12-12T10:28:10.053Z"
+  },
+  {
+    "id": "mww77fxmnij0o",
+    "username": "liangqijin",
+    "name": "梁启金",
+    "dept": "平面组",
+    "salt": "c61ab6080e43cb241388116da55fc0ea",
+    "passHash": "fabe5f9038a3b5424061526979fda28603c2725124fa7a48a2dfe3310b7a578653a09c2a367214f76bd5eb4414db82a0750cbbc1a5e0d49868c192c548e323e0",
+    "avatar": "梁",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.075Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77fyehqt4w",
+    "username": "huangjiahao",
+    "name": "黄嘉豪",
+    "dept": "平面组",
+    "salt": "b1936c3092fd93d07796989deb2aa3df",
+    "passHash": "749cbb15c792192b769416d405ba4de43601a77b3c6df3407ca145c5d94d153d2c4cc69c1afe79acc65b5a7b2933683e9e5b1339fa171cee534450466e9a8784",
+    "avatar": "黄",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.103Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77fz67zku2",
+    "username": "supanpan",
+    "name": "苏盼盼",
+    "dept": "平面组",
+    "salt": "dc051eb5782c8e6fac135ad0a6795f52",
+    "passHash": "7e3fe8fe8bcef324f1b421560c6fd37f84c8a71a94ab0155767939ce9d86aa6bf2339d172186c9179ab093f31ee4ad0531f5923f6064ffc539e010f4a8de0ec1",
+    "avatar": "苏",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.129Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77fzwig74a",
+    "username": "liangzilan",
+    "name": "梁紫兰",
+    "dept": "平面组",
+    "salt": "d203761d63399d158c6a86068c212fe1",
+    "passHash": "1e270a3aa8ea2ff2ac6df4c4c03433c08590645da8bb3c48e46ecef1c737038e3e2c510482674b615e4be95ee7673bef7edadcfb12724c38dec74d1cd6081e38",
+    "avatar": "梁",
+    "roleId": "role_sheji",
+    "roleName": "设计师",
+    "team": "平面组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": true,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.155Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77g0mbeeos",
+    "username": "heyuan",
+    "name": "何榆安",
+    "dept": "建模组",
+    "salt": "634f54cffbb7929b21238a8613eb6bf1",
+    "passHash": "5ff5e926c88c0bc1ba73532c4b53cfa298d30c794c949df0eeef4a6623619c873623786a68afd38179c1ce1fafcf60ca00f9c74767dab5d00b2b5b04a014dbfd",
+    "avatar": "何",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {
+        "review_render": true
+      },
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.182Z",
+    "lastLoginAt": "2026-12-12T17:07:04.790Z"
+  },
+  {
+    "id": "mww77g1gk8qhk",
+    "username": "wuyanglie",
+    "name": "吴杨烈",
+    "dept": "建模组",
+    "salt": "51f36e3ce744b59c6d92c29457769c2e",
+    "passHash": "7c93492d24cbddd5f25eadd9ff43c9f1f3d6c47c0ca8098fd6ef78a2482d4cda2d3de0796c94183cc83247be46f432fcd15f250fed5652d680dfd2d35cc4857e",
+    "avatar": "吴",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.211Z",
+    "lastLoginAt": "2026-12-11T10:16:03.521Z"
+  },
+  {
+    "id": "mww77g26rzdel",
+    "username": "jiawenlei",
+    "name": "贾文磊",
+    "dept": "建模组",
+    "salt": "3ccc217b31eb75d96ab11521b90e88ee",
+    "passHash": "7da016cc73be01cb92a6ea7c838d89ce5a6953c7a4996154e9708c1a5c3177866d1d38bab345623c4f68ae92107e6b36482352452692107c5fe89aedc5d8a8cb",
+    "avatar": "贾",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.237Z",
+    "lastLoginAt": "2026-12-10T06:38:33.956Z"
+  },
+  {
+    "id": "mww77g3exhtvb",
+    "username": "zhoubibo",
+    "name": "周碧波",
+    "dept": "建模组",
+    "salt": "908b95c846efe71bd0f478c5fe53237b",
+    "passHash": "66278f8b981a71c40ce265dce22ed311c5c4b70c1a02c320ad4ed430b7599e30cd6b20fcabbe6f641a91bf5e242c2289dea73182d70e66dbcc7736b78da31967",
+    "avatar": "周",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.281Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77g44m9rbu",
+    "username": "liujiaxing",
+    "name": "刘嘉兴",
+    "dept": "建模组",
+    "salt": "e91e5df23abb9b2b389c49f98f3e5076",
+    "passHash": "fe3a29cc2b1a14bf35f3ae0d6af4bafa80773fd7d1da5706535cefa30f8a715591f52536dd749ef9eb9f3632a214e00fe0312b386a8470cab2e77039125ac20f",
+    "avatar": "刘",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.308Z",
+    "lastLoginAt": null
+  },
+  {
+    "id": "mww77g4uv57aq",
+    "username": "yulinbin",
+    "name": "余林彬",
+    "dept": "建模组",
+    "salt": "2b9d2684605e5a95f2a8221e65e8ef0b",
+    "passHash": "98bd341e01f1ed262e9454787efc6f429e123e52a74f58a2a337f88ada5cf72fdb96286c9a0f0a25fb2edd2e4f286be2ea4c2c6143ed15fecc99715698328a3f",
+    "avatar": "余",
+    "roleId": "role_jianmo",
+    "roleName": "建模",
+    "team": "建模组",
+    "isLead": false,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.333Z",
+    "lastLoginAt": "2026-12-10T06:38:35.034Z"
+  },
+  {
+    "id": "mww77g5kqc1ci",
+    "username": "wangcaihao",
+    "name": "王才好",
+    "dept": "建模组",
+    "salt": "dc5129320b2908fbc1b10609aa4180b4",
+    "passHash": "dd5be3f550e68d174e79bc41ab8000b2f432a318d4d458306ef8a4303ea17ce3cdb22cf60dc3055c0d09517ba96ded723c162ec1f9d4dc9c96651f8aaf94bdd7",
+    "avatar": "王",
+    "roleId": "role_zhuguan",
+    "roleName": "主管",
+    "team": "建模组",
+    "isLead": true,
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": false,
+        "analytics": false,
+        "team": false,
+        "logs": true,
+        "perms": false,
+        "accounts": false,
+        "roles": false,
+        "notices": false,
+        "datamgr": false
+      },
+      "actions": {
+        "create": false,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": false,
+        "change": false,
+        "reassign": false
+      },
+      "admin": {
+        "users": false,
+        "user_add": false,
+        "user_edit": false,
+        "user_del": false,
+        "roles": false,
+        "grant": false,
+        "notice": false,
+        "data": false,
+        "backup": false
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "createdAt": "2026-11-25T14:07:47.359Z",
+    "lastLoginAt": "2026-12-12T15:32:53.783Z",
+    "extraRoleIds": [
+      "role_jianmo"
+    ],
+    "role": "主管"
+  },
+  {
+    "id": "mx2m7jsb7204o",
+    "username": "admin",
+    "name": "管理员",
+    "role": "管理员",
+    "dept": "信息中心",
+    "salt": "feb43fc6d43543956cb897069bdf460a",
+    "passHash": "0e6f395c2d992f196afb2b2098542f4e583a5d3fae7fde8844d92c9f2541c66754300953177f82dabfe2f0e852cfa84292cbe65c6f5b3f7b5b80b4a1a2c89f8c",
+    "avatar": "管",
+    "roleId": "role_admin",
+    "roleName": "管理员",
+    "isSuper": false,
+    "enabled": true,
+    "permAdd": {
+      "pages": {},
+      "actions": {},
+      "admin": {}
+    },
+    "permRemove": {
+      "pages": {
+        "perms": true
+      },
+      "actions": {},
+      "admin": {}
+    },
+    "permScope": {
+      "pages": {
+        "workbench": true,
+        "orders": true,
+        "neworder": true,
+        "analytics": true,
+        "team": true,
+        "logs": true,
+        "perms": false,
+        "accounts": true,
+        "roles": true,
+        "notices": true,
+        "datamgr": true
+      },
+      "actions": {
+        "create": true,
+        "dispatch": true,
+        "model": true,
+        "assignmodel": true,
+        "finish": true,
+        "change": true,
+        "reassign": true
+      },
+      "admin": {
+        "users": true,
+        "user_add": true,
+        "user_edit": true,
+        "user_del": true,
+        "roles": true,
+        "grant": true,
+        "notice": true,
+        "data": true,
+        "backup": true
+      }
+    },
+    "grantedBy": "mwvwuiurb7zww",
+    "lastLoginAt": "2026-12-19T14:45:22.573Z",
+    "createdAt": "2026-11-30T01:54:23.339Z"
+  }
+]
